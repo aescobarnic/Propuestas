@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Prep F1 · Miquel · My Language Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&amp;family=Josefin+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#003366;--blue-dark:#001f40;--blue-mid:#0a4a8a;--blue-light:#dce8f5;
+  --red:#B12900;--red-dark:#8A1F00;--red-light:#fdf0ec;
+  --lpa-red:#D2202F;--lpa-red-dark:#9E1621;--ink:#1a1a1a;
+  --green:#4C9E0C;--green-dark:#3A7A09;--green-light:#eef8e3;
+  --gray-bg:#f0f2f6;--gray-card:#f8f9fb;--gray-border:#dde1ea;
+  --text:#0d1b2a;--text-mid:#3d4f62;--text-light:#7a8a9b;--white:#fff;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Fira Sans',sans-serif;background:var(--gray-bg);color:var(--text);}
+img{display:block;max-width:100%;}
+
+/* HEADER */
+.header{background:var(--white);padding:16px 48px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 0 var(--gray-border),0 4px 24px rgba(0,51,102,.07);position:relative;z-index:10;}
+.header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--lpa-red),var(--blue) 50%,var(--green));}
+.header-right{text-align:right;}
+.header-label{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);}
+.header-year{font-family:'Josefin Sans',sans-serif;font-size:24px;font-weight:700;color:var(--blue);line-height:1;margin-top:2px;}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:var(--ink);}
+.hero-inner{position:relative;z-index:2;padding:44px 48px 38px;}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 13px;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:14px;}
+.hero-tag::before{content:'✈';}
+.hero-name{font-family:'Josefin Sans',sans-serif;font-size:40px;font-weight:700;color:var(--white);line-height:1.05;margin-bottom:6px;letter-spacing:-.5px;}
+.hero-name span{color:#ff8f7a;}
+.hero-subtitle{font-size:13.5px;color:rgba(255,255,255,.7);font-weight:300;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+.hero-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 12px;font-size:11.5px;color:var(--white);font-weight:500;}
+
+/* PRICE BANNER */
+.price-banner{background:linear-gradient(120deg,var(--lpa-red-dark) 0%,var(--lpa-red) 55%,#e6353f 100%);position:relative;overflow:hidden;}
+.price-banner::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 1.5px);background-size:26px 26px;}
+.price-inner{position:relative;z-index:2;max-width:1140px;margin:0 auto;padding:26px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.price-left .pb-kicker{font-family:'Josefin Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:6px;}
+.price-left .pb-title{font-family:'Josefin Sans',sans-serif;font-size:23px;font-weight:700;color:var(--white);line-height:1.15;}
+.price-right{text-align:right;}
+.price-right .pb-amount{font-family:'Josefin Sans',sans-serif;font-size:52px;font-weight:700;color:var(--white);line-height:.95;letter-spacing:-1px;}
+.price-right .pb-per{font-size:12px;color:rgba(255,255,255,.8);font-weight:500;letter-spacing:.5px;margin-top:4px;}
+.price-note{position:relative;z-index:2;max-width:1140px;margin:0 auto;padding:0 24px 22px;font-size:11.5px;color:rgba(255,255,255,.68);}
+
+/* MAIN */
+.main{max-width:1140px;margin:0 auto;padding:40px 24px 64px;}
+.section-title{display:flex;align-items:center;gap:12px;margin:0 0 22px;}
+.section-title h2{font-family:'Josefin Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);white-space:nowrap;}
+.section-title::after{content:'';flex:1;height:1px;background:var(--gray-border);}
+
+.card{background:var(--white);border-radius:16px;border:1.5px solid var(--gray-border);box-shadow:0 2px 16px rgba(0,51,102,.06);overflow:hidden;margin-bottom:26px;}
+.card-head{background:linear-gradient(135deg,var(--ink),#39383a);padding:20px 30px;}
+.card-head.red{background:linear-gradient(135deg,var(--lpa-red-dark),var(--lpa-red));}
+.card-head.blue{background:linear-gradient(135deg,var(--blue-dark),var(--blue));}
+.card-head h3{font-family:'Josefin Sans',sans-serif;font-size:15px;font-weight:700;color:var(--white);letter-spacing:.6px;}
+.card-head p{font-size:11.5px;color:rgba(255,255,255,.6);margin-top:3px;}
+.card-body{padding:26px 30px;}
+.card-body p{font-size:13.5px;color:var(--text-mid);line-height:1.75;margin-bottom:12px;}
+.card-body p:last-child{margin-bottom:0;}
+.card-body strong{color:var(--text);}
+.lead{font-size:14.5px !important;color:var(--text) !important;}
+
+/* SCHOOL IDENTITY STRIP */
+.ident{display:grid;grid-template-columns:1.15fr .85fr;gap:0;}
+.ident-txt{padding:28px 30px;}
+.school-name{font-family:'Josefin Sans',sans-serif;font-size:26px;font-weight:700;color:var(--ink);line-height:1.1;margin-bottom:6px;}
+.school-loc{font-size:12.5px;color:var(--lpa-red);font-weight:600;letter-spacing:.4px;margin-bottom:4px;}
+.school-type{font-size:12px;color:var(--text-light);margin-bottom:16px;}
+.rec-flag{display:inline-flex;align-items:center;gap:6px;background:var(--green-light);border:1px solid rgba(76,158,12,.35);color:var(--green-dark);border-radius:20px;padding:4px 13px;font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:14px;}
+
+/* FEATURE CHECKS */
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px 20px;}
+.checks div{font-size:12.5px;color:var(--text-mid);display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+.checks div::before{content:'✓';color:var(--green);font-weight:700;font-size:12px;flex-shrink:0;}
+
+/* ROOM SPECS */
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
+.spec{background:var(--gray-card);border:1.5px solid var(--gray-border);border-radius:11px;padding:13px 14px;}
+.spec-ico{font-size:19px;margin-bottom:6px;}
+.spec-lab{font-size:9px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--text-light);margin-bottom:3px;}
+.spec-val{font-size:13px;font-weight:600;color:var(--text);line-height:1.35;}
+
+/* FACILITY TILES */
+.facs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.fac{border:1.5px solid var(--gray-border);border-radius:12px;padding:16px 16px 14px;background:var(--gray-card);}
+.fac-ico{font-size:22px;margin-bottom:7px;}
+.fac-t{font-family:'Josefin Sans',sans-serif;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.fac-d{font-size:11.5px;color:var(--text-mid);line-height:1.55;}
+
+/* PILL LISTS */
+.pills{display:flex;flex-wrap:wrap;gap:7px;}
+.pill{background:var(--red-light);border:1px solid rgba(210,32,47,.22);color:var(--lpa-red-dark);border-radius:20px;padding:5px 13px;font-size:11.5px;font-weight:500;}
+.pill.b{background:var(--blue-light);border-color:rgba(0,51,102,.18);color:var(--blue);}
+.pill.g{background:var(--green-light);border-color:rgba(76,158,12,.25);color:var(--green-dark);}
+
+/* TWO COL */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+.col-title{font-family:'Josefin Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--lpa-red);margin-bottom:13px;padding-bottom:8px;border-bottom:2px solid var(--red-light);}
+.col-title.b{color:var(--blue);border-bottom-color:var(--blue-light);}
+.inc-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.inc-list li{font-size:12.5px;color:var(--text-mid);display:flex;align-items:flex-start;gap:8px;line-height:1.55;}
+.inc-list li::before{content:'✓';color:var(--green);font-weight:700;font-size:11px;flex-shrink:0;margin-top:1px;}
+.inc-list.no li::before{content:'✗';color:var(--red);}
+.inc-list li small{font-size:10.5px;color:var(--text-light);display:block;margin-top:2px;}
+
+/* PROFILE MATCH */
+.match-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;}
+.match-item{border:1.5px solid var(--gray-border);border-left:4px solid var(--green);border-radius:0 11px 11px 0;padding:14px 16px;background:var(--gray-card);}
+.match-h{font-family:'Josefin Sans',sans-serif;font-size:12.5px;font-weight:700;color:var(--green-dark);margin-bottom:5px;letter-spacing:.3px;}
+.match-b{font-size:12.5px;color:var(--text-mid);line-height:1.6;}
+
+/* THREE PHASES + GESTOR */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.phase{position:relative;}
+.three .phase:not(:last-child)::after{content:'';position:absolute;top:0;bottom:0;right:-14px;width:1px;background:var(--gray-border);}
+.gestor-wrap{background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid));border-radius:13px;padding:22px 26px;margin-top:30px;}
+.gestor-title{font-family:'Josefin Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:15px;}
+.gestor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.gestor-item{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:11px 13px;font-size:11.5px;color:rgba(255,255,255,.88);line-height:1.45;}
+.gestor-item::before{content:'\2192';color:#7dd44a;font-weight:700;margin-right:6px;}
+.catchall{margin-top:20px;background:var(--red-light);border:1.5px solid rgba(177,41,0,.28);border-radius:11px;padding:14px 18px;font-size:12.5px;color:#6b1a00;line-height:1.6;}
+.catchall strong{color:var(--red-dark);}
+
+/* PAYMENT */
+.payment-wrap{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 60%,var(--blue-mid) 100%);border-radius:16px;padding:32px;position:relative;overflow:hidden;margin-bottom:26px;}
+.payment-wrap::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;}
+.payment-inner{position:relative;z-index:2;}
+.pay-title{font-family:'Josefin Sans',sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:5px;}
+.pay-subtitle{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:22px;}
+.pay-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;}
+.pay-col{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:18px 20px;}
+.pay-step-num{font-size:9px;font-weight:700;color:#7dd44a;text-transform:uppercase;letter-spacing:1.6px;margin-bottom:7px;}
+.pay-step-title{font-family:'Josefin Sans',sans-serif;font-size:21px;font-weight:700;color:#fff;margin-bottom:4px;line-height:1.1;}
+.pay-step-desc{font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.5;}
+.pay-note{font-size:11px;color:rgba(255,255,255,.34);line-height:1.65;font-style:italic;border-top:1px solid rgba(255,255,255,.1);padding-top:14px;}
+
+/* FINANCING */
+.financing-head{background:linear-gradient(135deg,var(--blue-dark),var(--blue));padding:22px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.financing-head-left{display:flex;align-items:center;gap:16px;}
+.fin-icon{font-size:27px;}
+.fin-title{font-family:'Josefin Sans',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:3px;}
+.fin-sub{font-size:11px;color:rgba(255,255,255,.5);line-height:1.4;}
+.fin-badge{background:rgba(125,212,74,.2);border:1px solid rgba(125,212,74,.4);color:#7dd44a;font-family:'Josefin Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;padding:6px 14px;border-radius:20px;white-space:nowrap;}
+.fin-hero{display:grid;grid-template-columns:auto 1fr;gap:26px;background:linear-gradient(135deg,var(--blue-dark),var(--blue));border-radius:14px;padding:26px 30px;align-items:center;}
+.fin-hero-main{text-align:center;border-right:1px solid rgba(255,255,255,.16);padding-right:26px;}
+.fin-hero-det{display:flex;flex-direction:column;gap:10px;}
+.fin-vent{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 20px;}
+.fv{border:1.5px solid var(--gray-border);border-radius:12px;padding:16px 17px;background:var(--gray-card);}
+.fv-i{font-size:21px;margin-bottom:7px;}
+.fv-t{font-family:'Josefin Sans',sans-serif;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.fv-d{font-size:11.5px;color:var(--text-mid);line-height:1.55;}
+.fin-cuota-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:6px;}
+.fin-cuota-valor{font-family:'Josefin Sans',sans-serif;font-size:36px;font-weight:700;color:#7dd44a;line-height:1;margin-bottom:4px;}
+.fin-cuota-sub{font-size:11px;color:rgba(255,255,255,.45);}
+.fin-det-row{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.fin-det-label{font-size:12px;color:rgba(255,255,255,.55);}
+.fin-det-val{font-size:13px;font-weight:600;color:#fff;}
+.fin-det-total{border-top:1px solid rgba(255,255,255,.15);padding-top:10px;margin-top:2px;}
+.fin-det-total .fin-det-label{color:rgba(255,255,255,.7);font-weight:600;}
+.fin-det-total .fin-det-val{font-family:'Josefin Sans',sans-serif;font-size:16px;}
+.fin-nota{font-size:11px;color:var(--text-light);line-height:1.6;background:var(--gray-card);border-radius:8px;padding:12px 16px;border-left:3px solid var(--blue-light);}
+
+/* CLOSING */
+.closing{background:var(--white);border-radius:16px;border:1.5px solid var(--gray-border);padding:34px;text-align:center;box-shadow:0 2px 16px rgba(0,51,102,.06);}
+.closing h3{font-family:'Josefin Sans',sans-serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:12px;}
+.closing p{font-size:13.5px;color:var(--text-mid);line-height:1.75;max-width:720px;margin:0 auto 8px;}
+.closing .verbs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px;}
+.closing .verbs span{font-family:'Josefin Sans',sans-serif;font-size:12px;font-weight:600;color:var(--lpa-red-dark);background:var(--red-light);border:1px solid rgba(210,32,47,.2);border-radius:20px;padding:6px 15px;}
+
+.footer{text-align:center;padding:26px 24px 40px;font-size:11.5px;color:var(--text-light);line-height:1.7;}
+.footer strong{color:var(--blue);}
+
+@media(max-width:860px){
+  .ident{grid-template-columns:1fr;}
+  .two{grid-template-columns:1fr;gap:24px;}
+  .facs{grid-template-columns:repeat(2,1fr);}
+  .three{grid-template-columns:1fr !important;gap:24px !important;}
+  .gestor-grid{grid-template-columns:repeat(2,1fr) !important;}
+  .pay-steps{grid-template-columns:1fr;}
+}
+@media(max-width:720px){
+  .header{padding:14px 18px;}.hero-inner{padding:28px 20px 24px;}.hero-name{font-size:29px;}
+  .main{padding:28px 16px 48px;}.card-body{padding:22px 20px;}.card-head{padding:18px 20px;}
+  .price-right{text-align:left;}.price-right .pb-amount{font-size:42px;}
+  .fin-vent{grid-template-columns:1fr;}
+  .fin-hero{grid-template-columns:1fr;}
+  .fin-hero-main{border-right:none;border-bottom:1px solid rgba(255,255,255,.16);padding-right:0;padding-bottom:20px;}
+  .financing-head{flex-direction:column;align-items:flex-start;}
+  .payment-wrap,.closing{padding:24px 20px;}
+}
+.logo-img{height:38px;width:auto;display:block;}
+.tabla{border:1.5px solid var(--gray-border);border-radius:12px;overflow:hidden;}
+.tb-row{display:grid;grid-template-columns:190px 1fr;border-bottom:1px solid var(--gray-border);}
+.tb-row:last-child{border-bottom:none;}
+.tb-k{padding:11px 16px;font-size:12.5px;font-weight:600;color:var(--text);background:var(--gray-card);}
+.tb-v{padding:11px 16px;font-size:12.5px;color:var(--text-mid);}
+.tb3{display:grid;grid-template-columns:150px 200px 1fr;}
+.tb3 > div{padding:11px 16px;font-size:12.5px;border-bottom:1px solid var(--gray-border);}
+.tb3 .hd{background:var(--blue);color:#fff;font-weight:600;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;}
+.pasos{display:grid;gap:10px;}
+.paso{display:flex;gap:12px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:var(--text-mid);}
+.paso-n{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.cta-wrap{text-align:center;margin-top:22px;}
+.cta{display:inline-block;background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;text-decoration:none;font-family:'Josefin Sans',sans-serif;font-size:14px;font-weight:700;letter-spacing:.5px;padding:14px 32px;border-radius:30px;box-shadow:0 4px 18px rgba(76,158,12,.28);}
+.objetivos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;}
+.obj{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--text-mid);line-height:1.55;background:var(--gray-card);border:1.5px solid var(--gray-border);border-radius:10px;padding:12px 14px;}
+.obj::before{content:'◆';color:var(--lpa-red);font-size:10px;margin-top:3px;}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:860px){.tb-row{grid-template-columns:1fr;}.tb3{grid-template-columns:1fr;}.opt-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <img class="logo-img" src="https://aescobarnic.github.io/Propuestas/img/mlq-logo.png" alt="My Language Quest">
+  <div class="header-right">
+    <div class="header-label">Programa F1 · Estados Unidos</div>
+    <div class="header-year">2027/28</div>
+  </div>
+</header>
+
+<section class="hero" style="background:linear-gradient(105deg,#0d0d0d 0%,#1e1e20 45%,#9E1621 100%);">
+  <div class="hero-inner">
+    <div class="hero-tag">Propuesta personalizada</div>
+    <div class="hero-name">Miquel<br><span>Life Preparatory Academy</span></div>
+    <div class="hero-subtitle">Año escolar completo 2027/28 · Internado · Wichita, Kansas · Estados Unidos</div>
+    <div class="hero-pills">
+      <div class="hero-pill">🎓 2.º de Bachillerato → Grade 12</div>
+      <div class="hero-pill">🎂 17 años</div>
+      <div class="hero-pill">🏠 Internado · Student Housing</div>
+      <div class="hero-pill">🗣 Nivel B2 · objetivo C1</div>
+      <div class="hero-pill">⚽ Fútbol federado · FC Wichita</div>
+      <div class="hero-pill">🇪🇸 Mallorca</div>
+    </div>
+  </div>
+</section>
+
+<section class="price-banner">
+  <div class="price-inner">
+    <div class="price-left">
+      <div class="pb-kicker">Precio especial con beca aplicada</div>
+      <div class="pb-title">Colegio privado + internado<br>en un único precio para el año completo</div>
+    </div>
+    <div class="price-right"><div class="pb-amount">22.500 €</div><div class="pb-per">/ año escolar 2027-28 · vuelos no incluidos</div></div>
+  </div>
+  <div class="price-note">Incluye matrícula y curso académico completo en Grade 12, internado con pensión completa, seguro médico, gestión completa del visado F1, preparación Cambridge online, acompañamiento de My Language Quest durante todo el curso y la tramitación de la homologación de 2.º de Bachillerato en España. La tarifa está sujeta a la disponibilidad de plaza y a la aceptación definitiva del estudiante.</div>
+</section>
+
+<main class="main">
+
+  <!-- UNA EXPERIENCIA PARA MIQUEL -->
+  <div class="section-title"><h2>Una experiencia diseñada para Miquel</h2></div>
+  <div class="card">
+    <div class="card-head blue"><h3>🎯 Perfil del estudiante</h3><p>Mallorca · 17 años · 2.º de Bachillerato · Fútbol federado · Intereses en economía y empresa</p></div>
+    <div class="card-body">
+      <p class="lead" style="margin-bottom:20px;">Hemos seleccionado Life Prep Academy teniendo en cuenta los intereses académicos, deportivos y personales de Miquel: un último curso de Bachillerato en Estados Unidos, con continuidad futbolística real y preparación universitaria, sin cerrar ninguna puerta de cara a su futuro en España o en Estados Unidos.</p>
+      <div class="tabla" style="margin-bottom:22px;">
+        <div class="tb-row"><div class="tb-k">Procedencia</div><div class="tb-v">Mallorca, España</div></div>
+        <div class="tb-row"><div class="tb-k">Edad durante el programa</div><div class="tb-v">17 años</div></div>
+        <div class="tb-row"><div class="tb-k">Curso en España</div><div class="tb-v">2.º de Bachillerato</div></div>
+        <div class="tb-row"><div class="tb-k">Curso en Estados Unidos</div><div class="tb-v">Grade 12</div></div>
+        <div class="tb-row"><div class="tb-k">Nivel estimado de inglés</div><div class="tb-v">B2, trabajando ya contenidos de C1</div></div>
+        <div class="tb-row"><div class="tb-k">Perfil deportivo</div><div class="tb-v">Jugador de fútbol federado · tres entrenamientos semanales y competición los fines de semana</div></div>
+        <div class="tb-row"><div class="tb-k">Intereses académicos</div><div class="tb-v">Economía, ADE y estudios empresariales</div></div>
+        <div class="tb-row"><div class="tb-k">Alojamiento</div><div class="tb-v">Internado</div></div>
+        <div class="tb-row"><div class="tb-k">Visado · duración</div><div class="tb-v">F1 · año escolar completo</div></div>
+      </div>
+      <div class="col-title">Objetivos del programa</div>
+      <div class="objetivos">
+        <div class="obj">Completar 2.º de Bachillerato en Estados Unidos</div>
+        <div class="obj">Continuar desarrollando su formación futbolística</div>
+        <div class="obj">Consolidar su inglés y avanzar hacia el C1</div>
+        <div class="obj">Desarrollar autonomía, madurez y confianza personal</div>
+        <div class="obj">Convivir con estudiantes de diferentes nacionalidades</div>
+        <div class="obj">Explorar sus intereses académicos y profesionales</div>
+        <div class="obj">Mantener abiertas las opciones universitarias en España y en Estados Unidos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EL COLEGIO -->
+  <div class="section-title"><h2>El colegio</h2></div>
+  <div class="card">
+    <div class="ident">
+      <div class="ident-txt">
+        <div class="rec-flag">★ Opción recomendada</div>
+        <div class="school-name">Life Preparatory Academy</div>
+        <div class="school-loc">📍 Área metropolitana de Wichita, Kansas · Estados Unidos</div>
+        <div class="school-type">Colegio privado · Internado internacional · Preparación universitaria</div>
+        <p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;margin:0 0 12px;">Life Prep Academy combina la formación académica con el desarrollo personal, deportivo y social de sus estudiantes. Su programa internacional ofrece una experiencia de inmersión lingüística y cultural en la que los alumnos continúan sus estudios mientras desarrollan su independencia y participan en la vida escolar y residencial.</p>
+        <p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;margin:0;">El centro tiene un enfoque de preparación universitaria y acompaña a los estudiantes en la planificación de su futuro académico. <a href="https://www.lifeprep.us/" target="_blank" rel="noopener" style="color:var(--lpa-red);font-weight:600;">Web oficial del colegio →</a></p>
+      </div>
+      <div class="ident-txt" style="background:var(--gray-card);border-left:1px solid var(--gray-border);">
+        <div class="col-title">Ficha del centro</div>
+        <div class="checks">
+          <div>Colegio privado de ideario cristiano</div>
+          <div>Boarding School · residencia estudiantil</div>
+          <div>Habitaciones compartidas</div>
+          <div>Pensión completa</div>
+          <div>Idioma de enseñanza: inglés</div>
+          <div>Curso seleccionado: Grade 12</div>
+          <div>Soccer · colaboración con FC Wichita</div>
+          <div>Aeropuerto de referencia: Wichita (ICT)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>✝️ Ideario y valores</h3></div>
+    <div class="card-body">
+      <p>Life Prep Academy es un colegio de ideario cristiano que recibe estudiantes internacionales de diferentes procedencias. Su modelo educativo fomenta la responsabilidad, el respeto, la disciplina, el compañerismo, el desarrollo personal y el compromiso académico.</p>
+      <p>Los estudiantes respetan las normas de convivencia del centro y de la residencia. Las condiciones específicas relacionadas con su ideario y con las actividades del centro se facilitan durante el proceso de admisión.</p>
+    </div>
+  </div>
+
+  <!-- POR QUÉ ENCAJA -->
+  <div class="section-title"><h2>Por qué encaja con el perfil de Miquel</h2></div>
+  <div class="card">
+    <div class="card-head blue"><h3>🎯 Match con el perfil</h3><p>Último curso de Bachillerato · Fútbol · Economía y empresa · Preparación universitaria</p></div>
+    <div class="card-body">
+      <div class="match-grid">
+        <div class="match-item"><div class="match-h">⚽ El fútbol, con continuidad real</div><div class="match-b">Life Prep colabora con <strong>FC Wichita</strong>, uno de los clubes de referencia de la ciudad, con un programa de residencia deportiva para estudiantes de High School. Miquel puede seguir entrenando y compitiendo durante todo el curso, no solo en la temporada escolar de soccer.</div></div>
+        <div class="match-item"><div class="match-h">🎓 Grade 12 con homologación</div><div class="match-b">El programa académico se planifica desde el principio pensando en la homologación de 2.º de Bachillerato en España. Miquel termina su etapa de Bachillerato fuera <strong>sin perder el curso</strong> ni retrasar su acceso a la universidad.</div></div>
+        <div class="match-item"><div class="match-h">📈 Economía y empresa</div><div class="match-b">El centro ofrece materias de economía, empresa y emprendimiento dentro de su oferta académica. Es la ocasión de que Miquel pruebe las áreas que le interesan antes de decidir carrera, y además en inglés.</div></div>
+        <div class="match-item"><div class="match-h">🏠 Internado desde el primer día</div><div class="match-b">No hay familia anfitriona por asignar: desde la firma conocéis el colegio, la residencia y el régimen de convivencia. Para un año de 2.º de Bachillerato, esa estabilidad es justo lo que permite centrarse en estudiar.</div></div>
+        <div class="match-item"><div class="match-h">🗣 Del B2 al C1</div><div class="match-b">Miquel llega con un B2 sólido y ya trabaja contenidos de C1. Viviendo en inglés en clase, en el campo y en la residencia, y con preparación Cambridge semanal incluida, el salto de nivel se produce de forma natural.</div></div>
+        <div class="match-item"><div class="match-h">✈️ Visitas de la familia</div><div class="match-b">Con el visado F1 en un colegio privado, la familia <strong>puede visitar a Miquel</strong> durante el curso y organizar viajes en los periodos vacacionales, algo que no permiten otros programas de Estados Unidos.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACADÉMICO -->
+  <div class="section-title"><h2>Formación académica · Grade 12</h2></div>
+  <div class="card">
+    <div class="card-head"><h3>📚 Equivalente a 2.º de Bachillerato en España</h3><p>Orientación College Preparatory · Planificación con vistas a la homologación</p></div>
+    <div class="card-body">
+      <p>El programa académico de Miquel se planifica teniendo en cuenta los requisitos necesarios para la homologación de sus estudios en España, así como sus intereses y sus objetivos universitarios.</p>
+      <p>Miquel ha manifestado interés por áreas relacionadas con la economía, la administración de empresas y los negocios, aunque todavía no ha decidido qué carrera desea estudiar. Durante la planificación académica se valoran materias relacionadas con:</p>
+      <div class="pills" style="margin:16px 0;">
+        <div class="pill b">Lengua y literatura inglesa</div><div class="pill b">Matemáticas</div><div class="pill b">Economía</div>
+        <div class="pill b">Empresa y emprendimiento</div><div class="pill b">Ciencias sociales</div><div class="pill b">Tecnología</div>
+        <div class="pill b">Educación física</div>
+      </div>
+      <p>La selección definitiva se ajusta a la oferta académica del centro, a los requisitos de homologación y a los horarios correspondientes.</p>
+      <div class="catchall" style="background:var(--blue-light);border-color:rgba(0,51,102,.2);color:var(--blue);">🎓 <strong>Acompañamiento académico personalizado.</strong> My Language Quest realiza el seguimiento de la planificación académica de Miquel y se coordina con el centro para orientar la elección de asignaturas y facilitar la continuidad de sus estudios al finalizar el programa.</div>
+    </div>
+  </div>
+
+  <!-- FÚTBOL -->
+  <div class="section-title"><h2>Fútbol · FC Wichita</h2></div>
+  <div class="card">
+    <div class="card-head" style="background:linear-gradient(135deg,var(--green-dark),var(--green));"><h3>⚽ Continúa desarrollando tu pasión por el fútbol</h3><p>Fútbol escolar y fútbol de club · Programa de residencia de FC Wichita</p></div>
+    <div class="card-body">
+      <p class="lead">El fútbol es una parte fundamental de la vida de Miquel: juega de forma federada en España, entrena tres días por semana y compite los fines de semana. Por eso uno de los principales atractivos de Life Prep Academy es su <strong>colaboración con FC Wichita</strong>, que permite combinar la educación secundaria con el desarrollo futbolístico. <a href="https://fcwichita.soccershift.com/high-school-residency" target="_blank" rel="noopener" style="color:var(--green-dark);font-weight:600;">Programa de residencia de FC Wichita →</a></p>
+
+      <div class="col-title" style="margin-top:24px;">Fútbol escolar y fútbol de club</div>
+      <p>En Estados Unidos las actividades deportivas de los colegios se organizan por temporadas. Incorporarse a un club permite a Miquel una experiencia deportiva más amplia que la del calendario escolar: una planificación que mantiene la continuidad de su formación futbolística durante toda la estancia.</p>
+
+      <div class="facs" style="margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+        <div class="fac"><div class="fac-ico">🏫</div><div class="fac-t">Fútbol en el colegio</div><div class="fac-d">La vía más directa de integración: un grupo propio desde las primeras semanas, dentro del calendario deportivo escolar.</div></div>
+        <div class="fac"><div class="fac-ico">🏟️</div><div class="fac-t">FC Wichita</div><div class="fac-d">Club de referencia de la ciudad con programa de residencia para estudiantes de High School, con el que Life Prep colabora.</div></div>
+        <div class="fac"><div class="fac-ico">📈</div><div class="fac-t">Desarrollo deportivo</div><div class="fac-d">Técnica individual, preparación física, táctica, posicionamiento, lectura del juego, toma de decisiones y trabajo en equipo.</div></div>
+        <div class="fac"><div class="fac-ico">🎯</div><div class="fac-t">Evaluación del perfil</div><div class="fac-d">El equipo técnico valora el perfil de cada jugador y determina la categoría y el nivel competitivo que le corresponde.</div></div>
+      </div>
+
+      <div class="col-title" style="margin-top:24px;">Cómo preparamos su perfil deportivo</div>
+      <p>Si Life Prep Academy encaja con lo que buscáis, el siguiente paso es preparar el perfil deportivo de Miquel para solicitar la valoración del equipo técnico. My Language Quest organiza esta información y la presenta en inglés.</p>
+      <div class="two" style="margin-top:14px;">
+        <ul class="inc-list">
+          <li>Posición principal y posiciones secundarias</li>
+          <li>Altura, peso y pierna dominante</li>
+          <li>Club actual, categoría y división</li>
+          <li>Trayectoria en fútbol federado</li>
+        </ul>
+        <ul class="inc-list">
+          <li>Experiencia y logros deportivos</li>
+          <li>Vídeos de mejores jugadas o highlights</li>
+          <li>Grabaciones de partidos completos, si están disponibles</li>
+          <li>Referencias de su entrenador actual</li>
+        </ul>
+      </div>
+
+      <div class="col-title" style="margin-top:24px;">Cómo seguimos</div>
+      <div class="pasos">
+        <div class="paso"><div class="paso-n">1</div><div><strong>Perfil y vídeo.</strong> Nos enviáis la posición de Miquel, su trayectoria y material audiovisual.</div></div>
+        <div class="paso"><div class="paso-n">2</div><div><strong>Valoración deportiva.</strong> El equipo técnico analiza su nivel y su encaje en el club.</div></div>
+        <div class="paso"><div class="paso-n">3</div><div><strong>Condiciones deportivas.</strong> Recibimos la categoría, el calendario de entrenamientos y las condiciones económicas de la incorporación, y os las trasladamos.</div></div>
+      </div>
+
+      <div style="margin-top:18px;background:var(--blue-light);border:1.5px solid rgba(0,51,102,.2);border-left:4px solid var(--blue);border-radius:10px;padding:12px 15px;font-size:12px;line-height:1.65;color:var(--blue);"><strong>La beca aplicada al programa académico es independiente de la evaluación deportiva.</strong> La incorporación a FC Wichita, el calendario de entrenamientos, la categoría y los posibles costes adicionales se confirman en una segunda fase, una vez realizada la valoración.</div>
+    </div>
+  </div>
+
+  <!-- INTERNADO -->
+  <div class="section-title"><h2>Alojamiento en internado</h2></div>
+  <div class="card">
+    <div class="card-head"><h3>🏠 Una experiencia residencial internacional</h3><p>Habitaciones compartidas · Pensión completa · Supervisión residencial</p></div>
+    <div class="card-body">
+      <p>La modalidad de internado permite a Miquel convivir con otros estudiantes en un entorno organizado, con horarios, normas de convivencia y supervisión residencial. Esta experiencia favorece el desarrollo de la autonomía, la responsabilidad y la integración en un ambiente internacional.</p>
+      <div class="specs" style="margin:18px 0;">
+        <div class="spec"><div class="spec-ico">🛏️</div><div class="spec-lab">Habitaciones</div><div class="spec-val">Compartidas</div></div>
+        <div class="spec"><div class="spec-ico">🍽️</div><div class="spec-lab">Manutención</div><div class="spec-val">Pensión completa</div></div>
+        <div class="spec"><div class="spec-ico">👥</div><div class="spec-lab">Supervisión</div><div class="spec-val">Equipo residencial</div></div>
+        <div class="spec"><div class="spec-ico">📖</div><div class="spec-lab">Estudio</div><div class="spec-val">Tiempo diario reservado</div></div>
+        <div class="spec"><div class="spec-ico">🏀</div><div class="spec-lab">Actividades</div><div class="spec-val">Deportivas y recreativas</div></div>
+        <div class="spec"><div class="spec-ico">🌎</div><div class="spec-lab">Convivencia</div><div class="spec-val">Estudiantes internacionales</div></div>
+      </div>
+      <p>La distribución de las habitaciones y las condiciones particulares del alojamiento se facilitan durante el proceso de admisión.</p>
+      <div class="col-title" style="margin-top:22px;">Desarrollo de la independencia</div>
+      <p>Para un estudiante de 17 años, el internado es un entorno estructurado donde aprender a gestionar sus responsabilidades académicas, deportivas y personales. Son herramientas que Miquel va a usar de inmediato en su etapa universitaria:</p>
+      <div class="pills" style="margin-top:14px;">
+        <div class="pill g">Organización del tiempo</div><div class="pill g">Gestión de responsabilidades</div><div class="pill g">Convivencia</div>
+        <div class="pill g">Independencia personal</div><div class="pill g">Adaptación a nuevos entornos</div><div class="pill g">Comunicación en inglés</div>
+        <div class="pill g">Equilibrio entre estudios, deporte y descanso</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UN DÍA -->
+  <div class="section-title"><h2>Un día en la vida de Miquel</h2></div>
+  <div class="card">
+    <div class="card-head blue"><h3>⏰ Equilibrio entre estudios, fútbol y convivencia</h3><p>Horario orientativo de una jornada residencial</p></div>
+    <div class="card-body">
+      <div class="tabla">
+        <div class="tb-row"><div class="tb-k">07:00 – 08:00</div><div class="tb-v">Desayuno y preparación para las clases</div></div>
+        <div class="tb-row"><div class="tb-k">08:00 – 15:00</div><div class="tb-v">Jornada académica</div></div>
+        <div class="tb-row"><div class="tb-k">15:00 – 17:30</div><div class="tb-v">Entrenamientos o actividades deportivas</div></div>
+        <div class="tb-row"><div class="tb-k">17:30 – 18:30</div><div class="tb-v">Descanso y tiempo personal</div></div>
+        <div class="tb-row"><div class="tb-k">18:30 – 19:30</div><div class="tb-v">Cena</div></div>
+        <div class="tb-row"><div class="tb-k">19:30 – 21:00</div><div class="tb-v">Estudio y deberes</div></div>
+        <div class="tb-row"><div class="tb-k">21:00 en adelante</div><div class="tb-v">Tiempo libre y descanso</div></div>
+      </div>
+      <p style="margin-top:16px;">Los horarios definitivos dependen de la organización del centro, de la residencia y de la programación deportiva del estudiante.</p>
+      <div class="col-title" style="margin-top:22px;">Fines de semana</div>
+      <p>Además de los entrenamientos y las competiciones, los estudiantes disfrutan de actividades organizadas durante los fines de semana según la programación del centro: salidas a la ciudad, actividades deportivas, visitas culturales, excursiones, encuentros con otros estudiantes y tiempo de descanso y estudio.</p>
+      <p style="font-size:12px;color:var(--text-light);">Las excursiones especiales y los viajes opcionales pueden tener un coste adicional. Las salidas están sujetas a las normas de la residencia, a las autorizaciones correspondientes y a los criterios de supervisión del centro.</p>
+    </div>
+  </div>
+
+  <!-- WICHITA -->
+  <div class="section-title"><h2>Descubre Wichita, Kansas</h2></div>
+  <div class="card">
+    <div class="ident">
+      <div class="ident-txt">
+        <div class="school-loc">📍 Ubicación</div>
+        <div class="school-name" style="font-size:23px;">Wichita, Kansas</div>
+        <p style="font-size:13px;color:var(--text-mid);line-height:1.75;margin-bottom:12px;">Wichita es la ciudad más poblada de Kansas, con aproximadamente <strong>400.000 habitantes</strong>. Situada en el centro de Estados Unidos, ofrece un entorno urbano con una importante actividad económica, cultural, educativa y deportiva.</p>
+        <p style="font-size:13px;color:var(--text-mid);line-height:1.75;margin-bottom:14px;">Life Prep Academy se encuentra en el área metropolitana de Wichita, lo que permite combinar la experiencia residencial con el acceso a los servicios y actividades de una ciudad estadounidense de verdad.</p>
+        <p style="font-size:12.5px;margin:0;"><a href="https://www.google.com/maps/search/?api=1&amp;query=Life+Prep+Academy+Wichita+Kansas" target="_blank" rel="noopener" style="color:var(--lpa-red);font-weight:600;">Ver ubicación en el mapa →</a> &nbsp;·&nbsp; <a href="https://www.visitwichita.com/" target="_blank" rel="noopener" style="color:var(--lpa-red);font-weight:600;">Descubrir la ciudad →</a></p>
+      </div>
+      <div class="ident-txt" style="background:var(--gray-card);border-left:1px solid var(--gray-border);">
+        <div class="col-title">Qué encontrará Miquel</div>
+        <div class="checks">
+          <div>Instalaciones deportivas</div>
+          <div>Clubes y competiciones de fútbol</div>
+          <div>Centros comerciales y restaurantes</div>
+          <div>Parques y espacios naturales</div>
+          <div>Museos y actividades culturales</div>
+          <div>Universidades · Wichita State University</div>
+          <div>Hospitales y servicios médicos</div>
+          <div>Aeropuerto con conexiones nacionales (ICT)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>🌡️ Clima y estaciones del año</h3><p>Clima continental, con estaciones claramente diferenciadas</p></div>
+    <div class="card-body">
+      <div class="tb3 tabla">
+        <div class="hd">Temporada</div><div class="hd">Temperaturas orientativas</div><div class="hd">Características</div>
+        <div class="tb-k">Primavera</div><div class="tb-v">7 °C a 24 °C</div><div class="tb-v">Temperaturas progresivamente más agradables</div>
+        <div class="tb-k">Verano</div><div class="tb-v">20 °C a 34 °C</div><div class="tb-v">Cálido, con días de temperaturas elevadas</div>
+        <div class="tb-k">Otoño</div><div class="tb-v">4 °C a 26 °C</div><div class="tb-v">Inicio templado y descenso progresivo</div>
+        <div class="tb-k">Invierno</div><div class="tb-v">−6 °C a 9 °C</div><div class="tb-v">Frío, con heladas y posibilidad de nieve</div>
+      </div>
+      <p style="margin-top:16px;">A diferencia de Mallorca, Wichita tiene un clima continental, con mayores diferencias de temperatura entre estaciones. No es un destino cálido todo el año, y a cambio ofrece una combinación poco habitual: formación académica, oportunidades deportivas reales, internado y una inversión económica muy competitiva.</p>
+    </div>
+  </div>
+
+  <!-- VISADO -->
+  <div class="section-title"><h2>Visado F1 y visitas familiares</h2></div>
+  <div class="card">
+    <div class="card-head blue"><h3>🛂 Estudiante internacional con visado F1</h3></div>
+    <div class="card-body">
+      <p>Miquel realiza su año académico bajo la modalidad de estudiante internacional con <strong>visado F1</strong>. Esta modalidad permite estudiar en un centro autorizado y organizar viajes durante los periodos vacacionales, cumpliendo los requisitos migratorios correspondientes.</p>
+      <div class="two" style="margin-top:16px;">
+        <ul class="inc-list">
+          <li>Visitar a Miquel durante el año académico</li>
+          <li>Organizar encuentros durante periodos vacacionales</li>
+        </ul>
+        <ul class="inc-list">
+          <li>Regresar a España en determinadas vacaciones</li>
+          <li>Planificar viajes familiares compatibles con el calendario académico</li>
+        </ul>
+      </div>
+      <p style="margin-top:14px;font-size:12px;color:var(--text-light);">Los desplazamientos están sujetos a las normas del internado, al calendario escolar, a la documentación vigente y a los requisitos de entrada y salida de Estados Unidos. My Language Quest acompaña a la familia en la planificación de estos desplazamientos.</p>
+    </div>
+  </div>
+
+  <!-- HOMOLOGACIÓN -->
+  <div class="section-title"><h2>Homologación de 2.º de Bachillerato</h2></div>
+  <div class="card">
+    <div class="card-head" style="background:linear-gradient(135deg,var(--green-dark),var(--green));"><h3>📜 Servicio integral de homologación incluido</h3></div>
+    <div class="card-body">
+      <p>My Language Quest acompaña a Miquel durante todo el año escolar para facilitar la posterior homologación de sus estudios en España.</p>
+      <div class="two" style="margin-top:16px;">
+        <ul class="inc-list">
+          <li>Asesoramiento en la selección de asignaturas</li>
+          <li>Coordinación académica con el colegio estadounidense</li>
+          <li>Seguimiento de los requisitos académicos</li>
+          <li>Revisión de la documentación escolar</li>
+        </ul>
+        <ul class="inc-list">
+          <li>Gestión de la legalización o apostilla</li>
+          <li>Preparación del expediente</li>
+          <li>Presentación de la solicitud</li>
+          <li>Seguimiento administrativo ante el organismo competente</li>
+        </ul>
+      </div>
+      <p style="margin-top:14px;font-size:12px;color:var(--text-light);">La homologación está sujeta al cumplimiento de los requisitos académicos y documentales establecidos por las autoridades españolas. La familia cuenta con acompañamiento especializado durante todo el proceso.</p>
+    </div>
+  </div>
+
+  <!-- UNIVERSIDAD -->
+  <div class="section-title"><h2>Orientación académica y universitaria</h2></div>
+  <div class="card">
+    <div class="card-head blue"><h3>🎓 Un programa que mantiene abiertas las opciones de futuro</h3><p>España o Estados Unidos · Trabajamos las dos vías durante el curso</p></div>
+    <div class="card-body">
+      <p style="margin-bottom:20px;">Miquel todavía no ha decidido si desea continuar sus estudios universitarios en España o en Estados Unidos. Durante su año académico trabajamos en la identificación de sus intereses y en la planificación de sus posibles itinerarios universitarios.</p>
+      <div class="opt-grid">
+        <div>
+          <div class="col-title b">Opción A · Continuar en España</div>
+          <ul class="inc-list">
+            <li>Elección de carrera universitaria</li>
+            <li>Requisitos de acceso</li>
+            <li>Modalidad de Bachillerato</li>
+            <li>Notas de admisión</li>
+            <li>Pruebas de Competencias Específicas (PCE)</li>
+            <li>Asignaturas recomendadas según la carrera</li>
+            <li>Calendario de preparación y matriculación</li>
+          </ul>
+          <p style="font-size:12px;color:var(--text-light);margin-top:12px;">Si Miquel realiza las pruebas de acceso mientras está en Estados Unidos, le ayudamos a organizar el proceso y la logística, teniendo en cuenta las sedes y fechas oficiales. La preparación específica, las tasas de examen y los desplazamientos no están incluidos en el precio base.</p>
+        </div>
+        <div>
+          <div class="col-title">Opción B · Continuar en Estados Unidos</div>
+          <ul class="inc-list">
+            <li>Universidades estadounidenses</li>
+            <li>Colleges y Community Colleges</li>
+            <li>Programas relacionados con Economía y Business</li>
+            <li>Requisitos académicos de admisión</li>
+            <li>Oportunidades deportivas universitarias</li>
+            <li>Becas académicas o deportivas</li>
+            <li>Requisitos de inglés y documentación</li>
+          </ul>
+          <p style="font-size:12px;color:var(--text-light);margin-top:12px;">La obtención de titulaciones estadounidenses, la admisión universitaria y las posibles becas dependen del cumplimiento de los requisitos de cada institución.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMBRIDGE -->
+  <div class="section-title"><h2>Preparación Cambridge incluida</h2></div>
+  <div class="card">
+    <div class="card-head"><h3>🗣 Un año de inmersión con objetivos lingüísticos</h3><p>Una sesión semanal online · Coordinada con sus horarios escolares y deportivos</p></div>
+    <div class="card-body">
+      <p>Miquel parte de un nivel estimado B2 y actualmente trabaja contenidos de C1. El programa incluye <strong>preparación online para la certificación Cambridge</strong> durante el año académico, adaptada a su disponibilidad y a sus compromisos escolares y deportivos.</p>
+      <div class="two" style="margin-top:16px;">
+        <div>
+          <div class="col-title b">Características</div>
+          <ul class="inc-list">
+            <li>Una sesión semanal de preparación</li>
+            <li>Formación online en grupos reducidos</li>
+            <li>Horarios coordinados con sus actividades</li>
+            <li>Trabajo de las diferentes competencias lingüísticas</li>
+            <li>Familiarización con la estructura de los exámenes oficiales</li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-title">Objetivos</div>
+          <ul class="inc-list">
+            <li>Consolidar la expresión oral</li>
+            <li>Mejorar la comprensión auditiva</li>
+            <li>Ampliar el vocabulario académico</li>
+            <li>Desarrollar la expresión escrita</li>
+            <li>Mejorar la precisión gramatical y avanzar hacia el C1</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:14px;font-size:12px;color:var(--text-light);">Al finalizar la experiencia valoramos el nivel alcanzado y recomendamos la certificación más adecuada. Las tasas del examen oficial Cambridge no están incluidas.</p>
+    </div>
+  </div>
+
+  <!-- EL PROGRAMA INCLUYE -->
+  <div class="section-title"><h2>El programa incluye</h2></div>
+  <div class="card">
+    <div class="card-head blue"><h3>📋 Todo lo que cubre My Language Quest</h3><p>Programa F1 · Año escolar completo · Internado</p></div>
+    <div class="card-body">
+      <div class="three">
+        <div class="phase">
+          <div class="col-title b">1 · Antes de viajar</div>
+          <ul class="inc-list">
+            <li>Asesoramiento personalizado</li>
+            <li>Gestión de la solicitud de admisión</li>
+            <li>Coordinación con Life Prep Academy</li>
+            <li>Evaluación inicial del nivel de inglés</li>
+            <li>Prueba ELTiS, cuando sea requerida</li>
+            <li>Asesoramiento en la selección de asignaturas</li>
+            <li>Gestión del <strong>visado F1</strong></li>
+            <li>Tasas ordinarias de visado y SEVIS</li>
+            <li>Orientación previa a la salida</li>
+            <li>Taller de preparación para la experiencia internacional</li>
+            <li>Welcome Pack</li>
+            <li>Asistencia en la organización de vuelos</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <div class="col-title b">2 · Durante el año académico</div>
+          <ul class="inc-list">
+            <li>Matrícula escolar</li>
+            <li>Curso académico completo</li>
+            <li>Alojamiento en internado</li>
+            <li>Pensión completa</li>
+            <li>Seguro médico</li>
+            <li>Seguimiento académico y personal</li>
+            <li>Gestor estudiantil de My Language Quest</li>
+            <li>Coordinación con el equipo local</li>
+            <li>Atención de emergencias 24/7</li>
+            <li>Preparación Cambridge online</li>
+            <li>Tres sesiones de apoyo emocional</li>
+            <li>Orientación académica y universitaria</li>
+            <li>Asesoramiento sobre la continuidad deportiva</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <div class="col-title b">3 · Al finalizar el programa</div>
+          <ul class="inc-list">
+            <li>Revisión de la documentación académica</li>
+            <li>Gestión de legalización o apostilla</li>
+            <li>Tramitación de la homologación de 2.º de Bachillerato</li>
+            <li>Seguimiento del expediente</li>
+            <li>Orientación para la continuidad de estudios</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gestor-wrap">
+        <div class="gestor-title">👤 Gestor estudiantil · se encarga de</div>
+        <div class="gestor-grid">
+          <div class="gestor-item">Seguimiento personalizado del desempeño</div>
+          <div class="gestor-item">Información a los padres mensualmente</div>
+          <div class="gestor-item">Notas oficiales cada trimestre</div>
+          <div class="gestor-item">Asesoría en cambio de asignaturas</div>
+          <div class="gestor-item">Todas las tutorías necesarias</div>
+          <div class="gestor-item">Reuniones con padres y/o estudiante</div>
+          <div class="gestor-item">Apoyo en actividades extraescolares</div>
+          <div class="gestor-item">Resolución de situaciones con el colegio o la residencia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:linear-gradient(135deg,var(--red-dark),var(--red));"><h3>✖ No incluido</h3></div>
+    <div class="card-body">
+      <div class="two">
+        <ul class="inc-list no">
+          <li>Vuelos internacionales <small>MLQ gestiona la búsqueda; el coste va a cargo de la familia</small></li>
+          <li>Gastos personales y dinero de bolsillo</li>
+          <li>Seguro opcional de cancelación</li>
+          <li>Excursiones y viajes opcionales</li>
+          <li>Materiales o equipamiento especial no incluidos por el centro</li>
+        </ul>
+        <ul class="inc-list no">
+          <li>Tasas del examen oficial Cambridge</li>
+          <li>Preparación específica y tasas de las PCE</li>
+          <li>Desplazamientos para pruebas de acceso universitario</li>
+          <li>Viajes durante los periodos vacacionales</li>
+          <li>Cuotas, equipación, torneos y desplazamientos deportivos que no formen parte del programa académico contratado</li>
+        </ul>
+      </div>
+      <div class="catchall">⚠️ <strong>Y en general, todo aquello que no figure expresamente en el apartado «El programa incluye».</strong> Las condiciones económicas de la incorporación a FC Wichita se comunican una vez realizada la valoración deportiva.</div>
+    </div>
+  </div>
+
+  <!-- FORMAS DE PAGO -->
+  <div class="section-title"><h2>Formas de pago</h2></div>
+  <div class="payment-wrap">
+    <div class="payment-inner">
+      <div class="pay-title">💳 Condiciones económicas · 22.500 € año escolar completo</div>
+      <div class="pay-subtitle">Pago fraccionado sin financiación, repartido a lo largo del proceso de admisión</div>
+      <div class="pay-steps">
+        <div class="pay-col">
+          <div class="pay-step-num">Paso 1 · Firma del contrato</div>
+          <div class="pay-step-title">3.500 €</div>
+          <div class="pay-step-desc">Reserva de plaza e inicio del proceso: solicitud de admisión, prueba de nivel y arranque de la gestión del visado.</div>
+        </div>
+        <div class="pay-col">
+          <div class="pay-step-num">Paso 2 · Aceptación en el programa</div>
+          <div class="pay-step-title">7.600 €</div>
+          <div class="pay-step-desc">40 % del importe restante tras la reserva, una vez Life Prep confirma la admisión de Miquel.</div>
+        </div>
+        <div class="pay-col">
+          <div class="pay-step-num">Paso 3 · Antes del 10 de abril de 2027</div>
+          <div class="pay-step-title">11.400 €</div>
+          <div class="pay-step-desc">Importe restante, necesario para la emisión del certificado I-20 y la tramitación del visado F1.</div>
+        </div>
+      </div>
+      <div class="pay-note">Este calendario corresponde al <strong>pago fraccionado sin financiación</strong>, por un importe total de 22.500 €. Si se opta por la financiación de Banco Sabadell, la entrada a la firma es de <strong>3.500 €</strong> y el resto se financia en cuotas mensuales (ver sección siguiente).<br><br>El seguro de anulación e interrupción, si se contrata, debe abonarse en el momento de la firma del contrato y su importe no es reembolsable. Las inscripciones tardías deben cumplir con los plazos de pago ya vencidos en el momento de la inscripción.</div>
+    </div>
+  </div>
+
+  <!-- FINANCIACIÓN -->
+  <div class="section-title"><h2>Financiación Banco Sabadell</h2></div>
+  <div class="card">
+    <div class="financing-head">
+      <div class="financing-head-left">
+        <div class="fin-icon">💳</div>
+        <div>
+          <div class="fin-title">Financiación con Banco Sabadell</div>
+          <div class="fin-sub">Entrada de 3.500 € a la firma · Aprobación rápida · 100 % online · Sin comisión de apertura</div>
+        </div>
+      </div>
+      <div class="fin-badge">Hasta 36 meses</div></div>
+    <div class="card-body">
+      <div style="display:flex;align-items:center;gap:16px;background:var(--green-light);border:1.5px solid rgba(76,158,12,.3);border-radius:12px;padding:16px 20px;margin-bottom:24px;">
+        <div style="font-family:'Josefin Sans',sans-serif;font-size:26px;font-weight:700;color:var(--green-dark);line-height:1;white-space:nowrap;">3.500 €</div>
+        <div style="font-size:12.5px;color:var(--text-mid);line-height:1.6;"><strong>Entrada a la firma del contrato.</strong> Se descuenta del precio del programa; el importe restante, 19.000 €, es el capital que se financia con Banco Sabadell.</div>
+      </div>
+
+      <div style="font-family:'Josefin Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);margin-bottom:10px;">Elige tu plazo de financiación</div>
+      <div id="finPlazos" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;">
+        <button class="fin-plazo active" data-meses="18" data-tin="10.46" style="background:#f8fafc;border:1.5px solid #dbe1ea;border-radius:12px;padding:16px 12px;cursor:pointer;text-align:center;font-family:'Fira Sans',sans-serif;transition:all .2s;">
+          <div style="font-family:'Josefin Sans',sans-serif;font-size:17px;font-weight:700;margin-bottom:6px;">18 meses</div>
+          <div style="display:inline-block;border-radius:20px;padding:2px 10px;font-size:9.5px;font-weight:700;background:#dce8f5;color:#003366;border:1px solid rgba(0,51,102,.2);">TIN 10,46 %</div>
+        </button>
+        <button class="fin-plazo" data-meses="24" data-tin="10.46" style="background:#f8fafc;border:1.5px solid #dbe1ea;border-radius:12px;padding:16px 12px;cursor:pointer;text-align:center;font-family:'Fira Sans',sans-serif;transition:all .2s;">
+          <div style="font-family:'Josefin Sans',sans-serif;font-size:17px;font-weight:700;margin-bottom:6px;">24 meses</div>
+          <div style="display:inline-block;border-radius:20px;padding:2px 10px;font-size:9.5px;font-weight:700;background:#dce8f5;color:#003366;border:1px solid rgba(0,51,102,.2);">TIN 10,46 %</div>
+        </button>
+        <button class="fin-plazo" data-meses="36" data-tin="10.46" style="background:#f8fafc;border:1.5px solid #dbe1ea;border-radius:12px;padding:16px 12px;cursor:pointer;text-align:center;font-family:'Fira Sans',sans-serif;transition:all .2s;">
+          <div style="font-family:'Josefin Sans',sans-serif;font-size:17px;font-weight:700;margin-bottom:6px;">36 meses</div>
+          <div style="display:inline-block;border-radius:20px;padding:2px 10px;font-size:9.5px;font-weight:700;background:#dce8f5;color:#003366;border:1px solid rgba(0,51,102,.2);">TIN 10,46 %</div>
+        </button>
+      </div>
+
+      <div class="fin-hero">
+        <div class="fin-hero-main">
+          <div class="fin-cuota-label">Cuota mensual estimada</div>
+          <div class="fin-cuota-valor" id="cuotaValor">—</div>
+          <div class="fin-cuota-sub" id="cuotaSub">—</div>
+        </div>
+        <div class="fin-hero-det">
+          <div class="fin-det-row"><span class="fin-det-label">Importe total del programa</span><span class="fin-det-val">22.500 €</span></div>
+          <div class="fin-det-row"><span class="fin-det-label">Entrada a la firma</span><span class="fin-det-val">3.500 €</span></div>
+          <div class="fin-det-row"><span class="fin-det-label">Capital financiado</span><span class="fin-det-val">19.000 €</span></div>
+          <div class="fin-det-row"><span class="fin-det-label">Intereses totales</span><span class="fin-det-val" id="detIntereses">—</span></div>
+          <div class="fin-det-row fin-det-total"><span class="fin-det-label">Total a pagar</span><span class="fin-det-val" id="detTotal">—</span></div>
+        </div>
+      </div>
+
+      <div class="fin-vent" style="margin-top:22px;">
+        <div class="fv"><div class="fv-i">🏦</div><div class="fv-t">Sin comisión de apertura</div><div class="fv-d">La financiación no lleva comisión de apertura ni gastos de estudio. Sujeta a aprobación por parte de Banco Sabadell.</div></div>
+        <div class="fv"><div class="fv-i">🔓</div><div class="fv-t">Sin penalización por cancelación</div><div class="fv-d">Se puede amortizar total o parcialmente en cualquier momento, sin ningún coste añadido por adelantar el pago.</div></div>
+        <div class="fv"><div class="fv-i">💻</div><div class="fv-t">100 % online</div><div class="fv-d">La solicitud se tramita de forma telemática y la respuesta suele llegar en poco tiempo, sin desplazamientos.</div></div>
+      </div>
+
+      <div class="fin-nota">ℹ️ Financiación sujeta a aprobación por parte de Banco Sabadell. La entrada de 3.500 € se abona a la firma del contrato y no se financia. Cuotas orientativas calculadas sobre el capital financiado de 19.000 € a 18, 24 o 36 meses con TIN 10,46 % y sistema de amortización francés. Sin comisión de apertura ni penalización por cancelación anticipada. El seguro de anulación e interrupción, si se contrata, se abona aparte en el momento de la firma.</div></div>
+  </div>
+
+  <!-- PRÓXIMOS PASOS -->
+  <div class="section-title"><h2>Próximos pasos</h2></div>
+  <div class="card">
+    <div class="card-head blue"><h3>🚀 Cómo avanzamos desde aquí</h3></div>
+    <div class="card-body">
+      <div class="pasos">
+        <div class="paso"><div class="paso-n">1</div><div><strong>Conocer el programa.</strong> Revisar la propuesta, conocer Life Prep Academy, descubrir Wichita y valorar las características de la experiencia académica y residencial.</div></div>
+        <div class="paso"><div class="paso-n">2</div><div><strong>Confirmar el interés de Miquel.</strong> Valorar conjuntamente si la ubicación, el modelo educativo, el internado y las posibilidades deportivas encajan con sus expectativas.</div></div>
+        <div class="paso"><div class="paso-n">3</div><div><strong>Preparar el perfil deportivo.</strong> Trayectoria, posición y material audiovisual de Miquel, que nosotros presentamos en inglés al equipo técnico.</div></div>
+        <div class="paso"><div class="paso-n">4</div><div><strong>Evaluación deportiva y condiciones.</strong> Conocer las posibilidades de incorporación a FC Wichita y concretar las condiciones académicas, residenciales, deportivas y económicas.</div></div>
+        <div class="paso"><div class="paso-n">5</div><div><strong>Formalización de la inscripción.</strong> Firma del contrato, reserva de plaza e inicio del proceso de aplicación al centro educativo.</div></div>
+        <div class="paso"><div class="paso-n">6</div><div><strong>Admisión y preparación del viaje.</strong> Con la aceptación definitiva, coordinamos visado, planificación académica, alojamiento y preparación de la salida.</div></div>
+      </div>
+      <div class="cta-wrap">
+        <a class="cta" href="https://wa.me/34659666387?text=Hola%2C%20hemos%20revisado%20la%20propuesta%20de%20Life%20Prep%20Academy%20para%20Miquel%20y%20queremos%20continuar%20con%20la%20inscripci%C3%B3n." target="_blank" rel="noopener">Quiero continuar →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CIERRE -->
+  <div class="closing">
+    <h3>Una experiencia que va más allá del aula</h3>
+    <p>Life Prep Academy es la oportunidad de que Miquel complete su etapa de Bachillerato en un entorno internacional, continúe desarrollando su pasión por el fútbol y adquiera herramientas que le serán útiles tanto en su futura etapa universitaria como en su vida personal.</p>
+    <p>Nuestro objetivo es acompañarle para que aproveche este año desde una perspectiva académica, lingüística, deportiva y personal: una experiencia que le permita descubrir nuevas oportunidades, ganar independencia y definir con mayor claridad el camino que desea seguir.</p>
+    <div class="verbs"><span>Estudiar</span><span>Competir</span><span>Convivir</span><span>Crecer</span><span>Decidir</span></div>
+  </div>
+
+  <div class="footer">
+    <strong>My Language Quest</strong><br>
+    Av. de Fraga, 18 · 22200 Sariñena, Huesca · 624 11 60 10<br>
+    www.mylanguagequest.com<br>
+    <span style="font-size:10.5px;">Propuesta personalizada para Miquel · Curso 2027/28 · Precios, beca, plazas y condiciones sujetos a disponibilidad y aceptación definitiva. Las actividades y horarios ilustrativos pueden variar según la programación del centro.</span>
+  </div>
+
+</main>
+
+<script>(function(){
+  var PRECIO=22500, ENTRADA=3500, TIN=10.46, meses=18;
+  var capital=PRECIO-ENTRADA;
+  function fmt(n){var s=n.toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1]+' €';}
+  function calc(){
+    var cuota,total,i=TIN/100/12;
+    cuota=capital*i/(1-Math.pow(1+i,-meses));total=cuota*meses;
+    document.getElementById('cuotaValor').textContent=fmt(cuota);
+    document.getElementById('cuotaSub').textContent='/mes · '+meses+' cuotas · TIN 10,46 %';
+    document.getElementById('detIntereses').textContent=fmt(total-capital);
+    document.getElementById('detTotal').textContent=fmt(ENTRADA+total);
+  }
+  var btns=document.querySelectorAll('#finPlazos .fin-plazo');
+  function paint(){
+    btns.forEach(function(b){
+      var on=b.classList.contains('active');
+      b.style.borderColor=on?'#4C9E0C':'#dbe1ea';
+      b.style.background=on?'#eef8e3':'#f8fafc';
+      b.style.boxShadow=on?'0 4px 16px rgba(76,158,12,0.15)':'none';
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active'); meses=parseInt(b.dataset.meses,10); TIN=parseFloat(b.dataset.tin); paint(); calc();
+    });
+  });
+  paint(); calc();
+})();</script>
+<!-- MLQ tracking -->
+<script>
+(function () {
+  var URL_TRACKING = 'https://script.google.com/macros/s/AKfycbygwC8SbNtpdSo9sEEyAOYnZR-7ui1jgk-7wF9gOhM5kJs2qLgBxhQI7MJHutokDSFajA/exec';
+  if (URL_TRACKING.indexOf('http') !== 0) return;
+
+  var archivo    = (location.pathname.split('/').pop() || 'index.html');
+  var estudiante = archivo.replace(/\.html?$/i, '').replace(/-/g, ' ');
+  var programa   = (document.title.split('·')[0] || '').trim();
+  var sesion     = Math.random().toString(36).slice(2, 10);
+
+  function enviar(evento, valor) {
+    var qs = '?evento=' + encodeURIComponent(evento) +
+             '&valor=' + encodeURIComponent(valor || '') +
+             '&archivo=' + encodeURIComponent(archivo) +
+             '&estudiante=' + encodeURIComponent(estudiante) +
+             '&programa=' + encodeURIComponent(programa) +
+             '&sesion=' + sesion +
+             '&referrer=' + encodeURIComponent(document.referrer || '') +
+             '&ua=' + encodeURIComponent(navigator.userAgent) +
+             '&t=' + Date.now();
+    try {
+      if (window.fetch) {
+        fetch(URL_TRACKING + qs, { mode: 'no-cors', keepalive: true });
+      } else {
+        new Image().src = URL_TRACKING + qs;
+      }
+    } catch (e) {}
+  }
+
+  // 1. Apertura (una vez por pestaña, no se repite al recargar)
+  try {
+    if (!sessionStorage.getItem('mlq_open_' + archivo)) {
+      sessionStorage.setItem('mlq_open_' + archivo, '1');
+      enviar('apertura');
+    }
+  } catch (e) { enviar('apertura'); }
+
+  // 2. Tiempo ACTIVO (solo cuenta con la pestaña visible)
+  var activo = 0, marca = Date.now(), visible = !document.hidden, hito30 = false;
+
+  function acumular() {
+    if (visible) activo += Date.now() - marca;
+    marca = Date.now();
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    acumular();
+    visible = !document.hidden;
+  });
+
+  setInterval(function () {
+    acumular();
+    if (!hito30 && activo >= 30000) {
+      hito30 = true;
+      enviar('lectura_30s');
+    }
+  }, 1000);
+
+  // 3. Hitos de scroll 25 / 50 / 75 / 100
+  var hitos = [25, 50, 75, 100], enviados = {};
+
+  function revisarScroll() {
+    var alto = document.documentElement.scrollHeight - window.innerHeight;
+    var pct  = alto <= 0 ? 100 : Math.round((window.pageYOffset / alto) * 100);
+    for (var i = 0; i < hitos.length; i++) {
+      var h = hitos[i];
+      if (pct >= h && !enviados[h]) {
+        enviados[h] = true;
+        enviar('scroll_' + h);
+      }
+    }
+  }
+
+  window.addEventListener('scroll', revisarScroll, { passive: true });
+  window.addEventListener('resize', revisarScroll, { passive: true });
+  setTimeout(revisarScroll, 1500);
+
+  // 4. Salida: segundos activos totales de la sesión
+  var cerrado = false;
+  function alSalir() {
+    if (cerrado) return;
+    cerrado = true;
+    acumular();
+    enviar('salida', Math.round(activo / 1000));
+  }
+  window.addEventListener('pagehide', alSalir);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { acumular(); }
+  });
+})();
+</script>
+</body></html>
