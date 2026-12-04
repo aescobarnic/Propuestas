@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.className+=" js-anim";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Canadá · Juan Carlos · My Language Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#003366;--blue-dark:#001f40;--blue-mid:#0a4a8a;--blue-light:#dce8f5;
+  --red:#B12900;--red-dark:#8A1F00;--red-light:#fdf0ec;
+  --red-deep:#6E1600;--red-warm:#C8380C;--cream:#FFF6F2;--sand:#F7EDE6;--gold:#E8B04B;
+  --green:#4C9E0C;--green-dark:#3A7A09;--green-light:#eef8e3;
+  --gray-bg:#f4eeea;--gray-card:#fbf7f4;--gray-border:#e4d9d2;
+  --text:#0d1b2a;--text-mid:#3d4f62;--text-light:#7a8a9b;--white:#ffffff;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Fira Sans',sans-serif;background:var(--gray-bg);color:var(--text);}
+
+/* HEADER */
+.header{background:var(--white);padding:18px 48px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 0 var(--gray-border),0 4px 24px rgba(0,51,102,0.07);position:relative;z-index:10;}
+.header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 22%,var(--white) 22%,var(--white) 78%,var(--red) 78%,var(--red) 100%);}
+.logo-area img{height:46px;width:auto;display:block;}
+.header-right{text-align:right;}
+.header-label{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);}
+.header-year{font-family:'Josefin Sans',sans-serif;font-size:26px;font-weight:700;color:var(--red);line-height:1;margin-top:2px;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--red-deep) 0%,var(--red) 55%,var(--red-warm) 100%);position:relative;overflow:hidden;padding:40px 48px 36px;}
+.hero::after{content:'🍁';position:absolute;right:2%;top:50%;transform:translateY(-50%) rotate(-12deg);font-size:230px;line-height:1;opacity:0.09;pointer-events:none;z-index:1;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 110% at 100% 40%,rgba(255,255,255,0.12) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at -10% 90%,rgba(0,31,64,0.28) 0%,transparent 60%);}
+.hero-dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,0.07) 1px,transparent 1px);background-size:28px 28px;}
+.hero-inner{position:relative;z-index:2;}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:4px 12px;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:12px;}
+.hero-tag::before{content:'🍁';font-size:11px;}
+.hero-name{font-family:'Josefin Sans',sans-serif;font-size:38px;font-weight:700;color:var(--white);line-height:1.05;margin-bottom:8px;}
+.hero-subtitle{font-size:13px;color:rgba(255,255,255,0.55);font-weight:300;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.hero-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:6px 12px;font-size:11px;color:var(--white);font-weight:500;}
+.hero-pill.ac{background:rgba(0,31,64,0.35);border-color:rgba(255,255,255,0.4);color:#ffffff;}
+.hero-promo{display:inline-flex;align-items:center;gap:8px;background:rgba(0,31,64,0.4);border:1px solid rgba(255,255,255,0.35);border-radius:10px;padding:10px 16px;font-size:12.5px;font-weight:600;color:#ffffff;margin-top:18px;max-width:640px;line-height:1.5;}
+
+/* LAYOUT */
+.main{max-width:1140px;margin:0 auto;padding:40px 24px 20px;}
+.section-title{display:flex;align-items:center;gap:12px;margin:44px 0 24px;}
+.section-title:first-of-type{margin-top:0;}
+.section-title h2{font-family:'Josefin Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red-deep);white-space:nowrap;}
+.section-title::before{content:'';width:22px;height:3px;border-radius:3px;background:var(--red);flex-shrink:0;}
+.section-title::after{content:'';flex:1;height:1px;background:var(--gray-border);}
+
+/* INTRO / CONTEXTO */
+.intro-text{font-size:14px;color:var(--text-mid);line-height:1.75;max-width:860px;margin-bottom:20px;}
+.intro-text strong{color:var(--blue);font-weight:600;}
+.intro-points{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px;}
+.intro-point{background:var(--white);border:1.5px solid var(--gray-border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;}
+.intro-point-icon{font-size:20px;flex-shrink:0;}
+.intro-point-title{font-family:'Josefin Sans',sans-serif;font-size:13px;font-weight:700;color:var(--red-deep);margin-bottom:4px;}
+.intro-point-desc{font-size:12px;color:var(--text-mid);line-height:1.55;}
+
+/* QUIÉNES SOMOS — bloque editorial */
+.qs-hero{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--white);border-radius:18px;overflow:hidden;border:1.5px solid var(--gray-border);box-shadow:0 4px 28px rgba(0,51,102,0.08);}
+.qs-media{position:relative;background:var(--blue-dark);min-height:440px;}
+.qs-media img{width:100%;height:100%;object-fit:cover;display:block;}
+.qs-media-inset{position:absolute;right:-1px;bottom:-1px;width:44%;aspect-ratio:3/4;border-radius:14px 0 0 0;overflow:hidden;border-top:4px solid var(--white);border-left:4px solid var(--white);box-shadow:-8px -8px 28px rgba(0,31,64,0.28);}
+.qs-media-inset img{width:100%;height:100%;object-fit:cover;}
+.qs-panel{background:linear-gradient(155deg,var(--blue-dark) 0%,var(--blue) 55%,var(--blue-mid) 100%);padding:38px 40px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;}
+.qs-panel::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.055) 1px,transparent 1px);background-size:22px 22px;}
+.qs-panel-inner{position:relative;z-index:2;}
+.qs-eyebrow{font-family:'Josefin Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#7dd44a;margin-bottom:12px;}
+.qs-title{font-family:'Josefin Sans',sans-serif;font-size:26px;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:14px;}
+.qs-lead{font-size:13.5px;color:rgba(255,255,255,0.62);line-height:1.75;margin-bottom:26px;}
+.qs-lead strong{color:var(--white);font-weight:600;}
+.qs-pilares{display:flex;flex-direction:column;gap:14px;}
+.qs-pilar{display:flex;gap:14px;align-items:flex-start;padding-top:14px;border-top:1px solid rgba(255,255,255,0.13);}
+.qs-pilar:first-child{border-top:none;padding-top:0;}
+.qs-pilar-icon{font-size:19px;flex-shrink:0;line-height:1.3;}
+.qs-pilar-title{font-family:'Josefin Sans',sans-serif;font-size:13px;font-weight:700;color:var(--white);margin-bottom:3px;}
+.qs-pilar-desc{font-size:11.5px;color:rgba(255,255,255,0.5);line-height:1.55;}
+
+/* Capítulos del viaje */
+.qs-chapters-head{display:flex;align-items:baseline;gap:14px;margin:38px 0 18px;flex-wrap:wrap;}
+.qs-chapters-title{font-family:'Josefin Sans',sans-serif;font-size:19px;font-weight:700;color:var(--red-deep);}
+.qs-chapters-sub{font-size:12.5px;color:var(--text-light);}
+.qs-chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.qs-chapter{background:var(--white);border:1.5px solid var(--gray-border);border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(0,51,102,0.06);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;}
+.qs-chapter:hover{transform:translateY(-4px);box-shadow:0 14px 38px rgba(0,51,102,0.13);}
+.qs-chapter-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--blue-light);}
+.qs-chapter-media img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block;}
+.qs-chapter-step{position:absolute;top:12px;left:12px;background:rgba(0,31,64,0.82);backdrop-filter:blur(4px);color:#7dd44a;font-family:'Josefin Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 11px;border-radius:20px;}
+.qs-chapter-body{padding:18px 20px 20px;}
+.qs-chapter-title{font-family:'Josefin Sans',sans-serif;font-size:15px;font-weight:700;color:var(--red-deep);margin-bottom:7px;}
+.qs-chapter-text{font-size:12.5px;color:var(--text-mid);line-height:1.65;}
+
+/* OPCIONES */
+.alert-box{display:flex;gap:12px;align-items:flex-start;background:#fff4f0;border:1.5px solid rgba(177,41,0,0.3);border-radius:12px;padding:14px 18px;margin-bottom:22px;}
+.alert-icon{font-size:20px;flex-shrink:0;}
+.alert-text{font-size:12px;color:#6b1a00;line-height:1.6;}
+.alert-text strong{color:var(--red-dark);}
+.opciones-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px;}
+.opcion-card{background:var(--white);border-radius:16px;border:1.5px solid var(--gray-border);overflow:hidden;box-shadow:0 2px 16px rgba(0,51,102,0.06);position:relative;transition:transform .2s,box-shadow .2s,border-color .2s;}
+.opcion-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(110,22,0,0.16);border-color:var(--red);}
+.opcion-card.recomendada{border-color:var(--blue);box-shadow:0 6px 28px rgba(0,51,102,0.20);}
+.badge-rec{position:absolute;top:14px;right:-32px;background:var(--blue);color:var(--white);font-size:8px;font-weight:700;letter-spacing:1.5px;padding:5px 40px;transform:rotate(45deg);width:130px;text-align:center;z-index:10;}
+.opcion-header{background:linear-gradient(135deg,var(--red-deep) 0%,var(--red) 100%);padding:22px 24px 18px;position:relative;overflow:hidden;}
+.opcion-header::after{content:'🍁';position:absolute;right:-10px;bottom:-22px;font-size:82px;opacity:0.11;line-height:1;transform:rotate(-14deg);}
+.opcion-header > *{position:relative;z-index:2;}
+.opcion-num{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.38);margin-bottom:8px;}
+.opcion-distrito{font-family:'Josefin Sans',sans-serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:5px;}
+.opcion-loc{font-size:11px;color:rgba(255,255,255,0.48);margin-bottom:12px;}
+.precio-chip{display:inline-flex;align-items:baseline;gap:4px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:6px 12px;}
+.precio-chip .val{font-family:'Josefin Sans',sans-serif;font-size:20px;font-weight:700;color:var(--white);}
+.precio-chip .desc{font-size:10px;color:rgba(255,255,255,0.5);}
+.precio-chip .tachado{font-size:10px;color:rgba(255,255,255,0.3);text-decoration:line-through;margin-left:6px;}
+.opcion-body{padding:20px 22px;}
+.colegios{display:flex;flex-direction:column;gap:12px;}
+.colegio{border:1.5px solid var(--gray-border);border-radius:12px;overflow:hidden;background:var(--gray-card);transition:border-color .2s;}
+.colegio:hover{border-color:var(--red);}
+.colegio-top{padding:12px 14px 10px;}
+.colegio-nombre{font-family:'Josefin Sans',sans-serif;font-size:13px;font-weight:700;color:var(--red-deep);margin-bottom:5px;}
+.colegio-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.tag{border-radius:5px;padding:2px 8px;font-size:9px;font-weight:700;text-transform:uppercase;}
+.tag.pub{background:var(--green);color:var(--white);}
+.tag.info{background:var(--blue-light);color:var(--blue);}
+details{border-top:1px solid var(--gray-border);}
+details summary{list-style:none;cursor:pointer;padding:9px 14px;font-size:11px;font-weight:600;color:var(--red);display:flex;align-items:center;gap:6px;user-select:none;-webkit-user-select:none;}
+details summary:hover{background:var(--red-light);}
+details summary::-webkit-details-marker{display:none;}
+details summary::before{content:'▸';font-size:10px;transition:transform .2s;display:inline-block;}
+details[open] summary::before{transform:rotate(90deg);}
+.colegio-razon{padding:10px 14px 13px;font-size:12px;color:var(--text-mid);line-height:1.7;border-left:3px solid var(--red);margin:0 14px 12px;background:var(--red-light);border-radius:0 6px 6px 0;}
+.match-bar{display:flex;gap:6px;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--gray-border);background:linear-gradient(to right,var(--gray-card),var(--white));}
+.match-tag{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--green-dark);background:var(--green-light);border:1px solid rgba(76,158,12,0.25);border-radius:20px;padding:3px 10px;}
+.match-tag::before{content:'✓';font-size:9px;}
+
+/* INFO BLOCKS */
+.info-blocks{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.info-block{background:var(--white);border-radius:16px;border:1.5px solid var(--gray-border);padding:24px 26px;box-shadow:0 2px 16px rgba(0,51,102,0.05);}
+.info-block-icon{font-size:24px;margin-bottom:10px;}
+.info-block-title{font-family:'Josefin Sans',sans-serif;font-size:14px;font-weight:700;color:var(--red-deep);margin-bottom:10px;}
+.info-block-text{font-size:12.5px;color:var(--text-mid);line-height:1.7;}
+.info-block-text strong{color:var(--text);}
+.info-block ul{margin-top:10px;padding-left:0;list-style:none;}
+.info-block ul li{font-size:12px;color:var(--text-mid);display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;line-height:1.5;}
+.info-block ul li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;}
+
+/* INCLUDES */
+.includes-wrap{background:var(--white);border-radius:16px;border:1.5px solid var(--gray-border);box-shadow:0 2px 16px rgba(0,51,102,0.05);overflow:hidden;}
+.includes-head{background:linear-gradient(135deg,var(--red-deep),var(--red));padding:20px 32px;}
+.includes-head h3{font-family:'Josefin Sans',sans-serif;font-size:14px;font-weight:700;color:var(--white);letter-spacing:1px;}
+.includes-body{padding:28px 32px;}
+.includes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.col-title{font-family:'Josefin Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--red-light);}
+.inc-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.inc-list li{font-size:12px;color:var(--text-mid);display:flex;align-items:flex-start;gap:8px;line-height:1.55;}
+.inc-list li::before{content:'✓';color:var(--green);font-weight:700;font-size:11px;flex-shrink:0;margin-top:1px;}
+.inc-list.no li::before{content:'✗';color:var(--red);}
+.inc-list li small{font-size:10px;color:var(--text-light);display:block;margin-top:2px;}
+
+/* GESTOR */
+.gestor-wrap{background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid));border-radius:12px;padding:20px 24px;margin-top:20px;}
+.gestor-title{font-family:'Josefin Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:14px;}
+.gestor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.gestor-item{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:10px 12px;font-size:11px;color:rgba(255,255,255,0.85);line-height:1.4;}
+.gestor-item::before{content:'→';color:#7dd44a;font-weight:700;margin-right:5px;}
+
+/* FORMAS DE PAGO */
+.payment-wrap{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 60%,var(--blue-mid) 100%);border-radius:16px;padding:32px;position:relative;overflow:hidden;}
+.payment-wrap::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.05) 1px,transparent 1px);background-size:22px 22px;}
+.payment-inner{position:relative;z-index:2;}
+.pay-title{font-family:'Josefin Sans',sans-serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.pay-subtitle{font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:22px;}
+.pay-route{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:20px 22px;margin-bottom:16px;}
+.pay-route-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.pay-route-icon{font-size:20px;}
+.pay-route-title{font-family:'Josefin Sans',sans-serif;font-size:14px;font-weight:700;color:var(--white);}
+.pay-route-sub{font-size:11.5px;color:rgba(255,255,255,0.45);margin-bottom:16px;line-height:1.5;}
+.pay-entrada{display:flex;align-items:center;gap:14px;background:rgba(125,212,74,0.13);border:1px solid rgba(125,212,74,0.35);border-radius:10px;padding:14px 18px;margin-bottom:16px;}
+.pay-entrada-num{font-family:'Josefin Sans',sans-serif;font-size:26px;font-weight:700;color:#7dd44a;line-height:1;white-space:nowrap;}
+.pay-entrada-txt{font-size:11.5px;color:rgba(255,255,255,0.72);line-height:1.5;}
+.pay-entrada-txt strong{color:var(--white);font-weight:600;}
+.pay-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.pay-col{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:16px 18px;}
+.pay-col-title{font-family:'Josefin Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#7dd44a;margin-bottom:12px;}
+.pay-step{margin-bottom:11px;}
+.pay-step:last-child{margin-bottom:0;}
+.pay-step-num{font-size:9px;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.pay-step-title{font-size:13px;font-weight:600;color:var(--white);margin-bottom:2px;}
+.pay-step-desc{font-size:11px;color:rgba(255,255,255,0.45);line-height:1.5;}
+.pay-note{font-size:11px;color:rgba(255,255,255,0.32);line-height:1.65;font-style:italic;border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;margin-top:4px;}
+
+/* SIGUIENTES PASOS */
+.steps-wrap{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 60%,var(--blue-mid) 100%);border-radius:16px;padding:34px 36px;position:relative;overflow:hidden;}
+.steps-wrap::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.05) 1px,transparent 1px);background-size:22px 22px;}
+.steps-inner{position:relative;z-index:2;}
+.steps-title{font-family:'Josefin Sans',sans-serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.steps-sub{font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:26px;}
+.steps-list{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.step-item{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:18px;}
+.step-num{font-family:'Josefin Sans',sans-serif;font-size:20px;font-weight:700;color:#7dd44a;margin-bottom:8px;}
+.step-title{font-size:13px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.step-desc{font-size:11px;color:rgba(255,255,255,0.5);line-height:1.5;}
+.cta-line{margin-top:26px;text-align:center;font-size:12.5px;color:rgba(255,255,255,0.75);}
+.pasos-cta-wrap{text-align:center;margin-top:16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.pasos-cta{display:inline-flex;align-items:center;gap:8px;background:#7dd44a;color:var(--blue-dark);font-family:'Josefin Sans',sans-serif;font-size:13px;font-weight:700;padding:12px 26px;border-radius:10px;text-decoration:none;transition:transform .15s,box-shadow .15s;}
+.pasos-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(125,212,74,0.35);}
+.pasos-cta-alt{background:rgba(255,255,255,0.12);color:var(--white);border:1.5px solid rgba(255,255,255,0.35);}
+.pasos-cta-alt:hover{box-shadow:0 8px 20px rgba(255,255,255,0.15);}
+
+/* FOOTER */
+.footer{background:var(--blue-dark);padding:30px 48px;margin-top:56px;text-align:center;position:relative;}
+.footer::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 22%,var(--white) 22%,var(--white) 78%,var(--red) 78%,var(--red) 100%);}
+.footer-logo{font-family:'Josefin Sans',sans-serif;font-size:15px;font-weight:700;color:var(--white);letter-spacing:1px;margin-bottom:6px;}
+.footer-tag{font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#ff9c7a;margin-bottom:14px;}
+.footer-meta{font-size:11px;color:rgba(255,255,255,0.4);line-height:1.7;}
+.footer-meta a{color:rgba(255,255,255,0.65);text-decoration:none;}
+
+@media(max-width:900px){
+  .qs-hero{grid-template-columns:1fr;}
+  .qs-media{min-height:320px;aspect-ratio:4/3;}
+  .qs-chapters{grid-template-columns:1fr;}
+}
+@media(max-width:720px){
+  .header{padding:16px 20px;}.hero{padding:28px 20px 24px;}.hero-name{font-size:28px;}
+  .main{padding:28px 16px 20px;}
+  .includes-grid{grid-template-columns:1fr;}.opciones-grid{grid-template-columns:1fr;}
+  .intro-points{grid-template-columns:1fr;}.info-blocks{grid-template-columns:1fr;}
+  .pay-cols{grid-template-columns:1fr;}.gestor-grid{grid-template-columns:repeat(2,1fr);}
+  .steps-list{grid-template-columns:1fr;}
+  .qs-panel{padding:28px 22px;}.qs-title{font-size:22px;}
+  .footer{padding:26px 20px;}
+}
+
+/* ================= ANIMACIONES ================= */
+/* Nada se oculta si no hay JS: las reglas cuelgan de .js-anim */
+.js-anim .reveal{opacity:0;transform:translateY(20px);will-change:opacity,transform;
+  transition:opacity .75s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1);}
+.js-anim .reveal.in{opacity:1;transform:none;}
+.js-anim .reveal-zoom{opacity:0;transform:scale(.975);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.61,.36,1);}
+.js-anim .reveal-zoom.in{opacity:1;transform:none;}
+
+/* Entrada del hero */
+@keyframes heroUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+@keyframes leafIn{from{opacity:0;transform:translateY(-50%) rotate(-30deg) scale(.85);}to{opacity:.09;transform:translateY(-50%) rotate(-12deg) scale(1);}}
+.js-anim .hero::after{animation:leafIn 1.4s cubic-bezier(.22,.61,.36,1) .15s both;}
+.js-anim .hero-tag{animation:heroUp .7s cubic-bezier(.22,.61,.36,1) .05s both;}
+.js-anim .hero-name{animation:heroUp .7s cubic-bezier(.22,.61,.36,1) .16s both;}
+.js-anim .hero-subtitle{animation:heroUp .7s cubic-bezier(.22,.61,.36,1) .26s both;}
+.js-anim .hero-pill{animation:heroUp .55s cubic-bezier(.22,.61,.36,1) both;}
+.js-anim .hero-promo{animation:heroUp .7s cubic-bezier(.22,.61,.36,1) .7s both;}
+
+/* Barra de progreso de lectura */
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--red),var(--red-warm));z-index:999;transition:transform .1s linear;}
+
+/* Foto: zoom suave al pasar por encima */
+.qs-chapter-media img,.qs-media img,.qs-media-inset img{transition:transform .7s cubic-bezier(.22,.61,.36,1);}
+.qs-chapter:hover .qs-chapter-media img{transform:scale(1.06);}
+.qs-hero:hover .qs-media > img{transform:scale(1.03);}
+.qs-media-inset{transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease;}
+.qs-hero:hover .qs-media-inset{transform:translateY(-6px);box-shadow:-10px -10px 34px rgba(0,31,64,0.34);}
+
+/* Tarjetas de distrito: elevación más precisa */
+.opcion-card{transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease,border-color .3s ease;}
+.opcion-header::after{transition:transform .6s cubic-bezier(.22,.61,.36,1),opacity .4s ease;}
+.opcion-card:hover .opcion-header::after{transform:rotate(-4deg) scale(1.14);opacity:.17;}
+
+/* Desplegable "por qué encaja" */
+@keyframes razonIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+.js-anim details[open] .colegio-razon{animation:razonIn .38s ease both;}
+
+/* Botones CTA: brillo al pasar */
+.pasos-cta{position:relative;overflow:hidden;}
+.pasos-cta::after{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);}
+.pasos-cta:hover::after{animation:shine .85s ease;}
+@keyframes shine{to{left:140%;}}
+
+
+
+/* Pasos numerados */
+.step-item{transition:transform .3s cubic-bezier(.22,.61,.36,1),background .3s ease;}
+.step-item:hover{transform:translateY(-4px);background:rgba(255,255,255,0.11);}
+.qs-pilar{transition:transform .3s ease;}
+.qs-pilar:hover{transform:translateX(4px);}
+
+/* Respeto por quien prefiere no ver movimiento */
+@media(prefers-reduced-motion:reduce){
+  .js-anim .reveal,.js-anim .reveal-zoom{opacity:1!important;transform:none!important;transition:none!important;}
+  .js-anim .hero::after,.js-anim .hero-tag,.js-anim .hero-name,.js-anim .hero-subtitle,
+  .js-anim .hero-pill,.js-anim .hero-promo{animation:none!important;opacity:1;}
+  .js-anim .hero::after{opacity:.09;}
+  .progress-bar{display:none;}
+  *{transition-duration:.01ms!important;}
+}
+
+
+/* PAOLA: foto de opción, USD, comparativa */
+.opcion-foto{aspect-ratio:16/7;overflow:hidden;background:var(--blue-light);}
+.opcion-foto img{width:100%;height:100%;object-fit:cover;display:block;}
+.precio-usd{font-size:11.5px;color:rgba(255,255,255,0.78);margin-top:7px;font-weight:500;}
+.opciones-nota{font-size:12px;color:var(--text-light);line-height:1.7;margin-top:16px;max-width:860px;}
+.compare-wrap{background:var(--white);border:1.5px solid var(--gray-border);border-radius:16px;padding:22px 24px;margin-top:26px;box-shadow:0 2px 16px rgba(0,51,102,0.06);}
+.compare-title{font-family:'Josefin Sans',sans-serif;font-size:16px;font-weight:700;color:var(--red-deep);margin-bottom:14px;}
+.compare-scroll{overflow-x:auto;}
+.compare{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px;}
+.compare th{font-family:'Josefin Sans',sans-serif;text-align:left;color:var(--blue);font-size:12.5px;padding:10px 12px;border-bottom:2px solid var(--gray-border);}
+.compare td{padding:10px 12px;border-bottom:1px solid var(--gray-border);color:var(--text-mid);line-height:1.5;vertical-align:top;}
+.compare td:first-child{font-weight:600;color:var(--text);white-space:nowrap;}
+.compare tr:last-child td{border-bottom:none;}
+.compare strong{color:var(--red-deep);}
+.foto-creditos{font-size:10px;color:var(--text-light);margin-top:12px;text-align:right;}
+
+/* Botón web del colegio */
+.colegio-web-wrap{padding:0 16px 14px;}
+.colegio-web{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.2px;text-decoration:none;color:var(--blue);background:var(--white);border:1.5px solid var(--blue);transition:background .2s,color .2s,transform .2s;}
+.colegio-web:hover{background:var(--blue);color:#fff;transform:translateY(-1px);}
+
+/* Cuatro opciones en rejilla 2x2 */
+.opciones-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+@media(max-width:820px){.opciones-grid{grid-template-columns:1fr;}}
+
+/* JUAN CARLOS: tres opciones */
+.opciones-grid.tres{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media(max-width:1060px){.opciones-grid.tres{grid-template-columns:1fr;}}
+.opcion-header::after{content:'🎨';}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. HEADER ============ -->
+<div class="header">
+  <div class="logo-area"><img src="https://aescobarnic.github.io/Propuestas/img/mlq-logo.png" alt="My Language Quest"></div>
+  <div class="header-right">
+    <div class="header-label">Curso académico</div>
+    <div class="header-year">2027/28</div>
+  </div>
+</div>
+
+<!-- ============ 2. HERO ============ -->
+<div class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Propuesta personalizada · Canadá</div>
+    <div class="hero-name">Juan Carlos</div>
+    <div class="hero-subtitle">Año escolar completo en Canadá, con el arte en el centro</div>
+    <div class="hero-pills">
+      <div class="hero-pill">🎓 2º de preparatoria · Grade 11</div>
+      <div class="hero-pill">🏠 Familia anfitriona</div>
+      <div class="hero-pill">✏️ Ilustración y caricatura</div>
+      <div class="hero-pill">🎬 Animación</div>
+      <div class="hero-pill">🖥 Arte digital</div>
+      <div class="hero-pill ac">🎯 Meta: CalArts</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ============ 3. QUÉ ES EL PROGRAMA ============ -->
+  <div class="section-title"><h2>¿Qué es el programa de Canadá?</h2></div>
+  <p class="intro-text">
+    El programa de Canadá de My Language Quest permite cursar un año escolar completo dentro del
+    <strong>sistema público canadiense</strong>, conviviendo con una familia anfitriona. En Canadá no se elige
+    el colegio de forma directa: se selecciona un <strong>distrito escolar</strong> según el perfil y los intereses
+    del estudiante, y es el distrito quien asigna el centro dentro de su red de colegios públicos. Por eso, para Juan Carlos
+    hemos buscado en Columbia Británica los distritos donde los colegios con mejor arte, ilustración y animación admiten
+    estudiantes internacionales, y los pediremos expresamente en la solicitud.
+  </p>
+  <div class="intro-points">
+    <div class="intro-point"><div class="intro-point-icon">🏫</div><div><div class="intro-point-title">Sistema de distritos</div><div class="intro-point-desc">Cada distrito agrupa varios colegios públicos. MLQ propone el distrito según el perfil; el colegio final se asigna según disponibilidad.</div></div></div>
+    <div class="intro-point"><div class="intro-point-icon">🎨</div><div><div class="intro-point-title">El arte cuenta como asignatura</div><div class="intro-point-desc">Dibujo, ilustración, animación y diseño se cursan dentro del horario y suman créditos oficiales.</div></div></div>
+    <div class="intro-point"><div class="intro-point-icon">🗂</div><div><div class="intro-point-title">Un año para su portafolio</div><div class="intro-point-desc">Piezas nuevas con profesores canadienses, pensadas para lo que piden escuelas como CalArts.</div></div></div>
+    <div class="intro-point"><div class="intro-point-icon">📜</div><div><div class="intro-point-title">Revalidación ante la SEP</div><div class="intro-point-desc">Elegimos las asignaturas pensando en que el año cuente en México y regrese a 3º de preparatoria sin perder curso.</div></div></div>
+  </div>
+
+  <!-- ============ 4. QUIÉNES SOMOS ============ -->
+  <div class="section-title"><h2>Quiénes somos</h2></div>
+  <div class="qs-hero">
+    <div class="qs-media">
+      <img src="https://aescobarnic.github.io/Propuestas/img/mlq-grupo-aeropuerto.jpg" style="object-position:center 30%;" alt="Grupo de estudiantes de My Language Quest en el aeropuerto con su coordinadora" loading="lazy">
+      <div class="qs-media-inset"><img src="https://aescobarnic.github.io/Propuestas/img/mlq-despedida-familia.jpg" style="object-position:center 25%;" alt="Estudiante despidiéndose de su familia antes de salir" loading="lazy"></div>
+    </div>
+    <div class="qs-panel">
+      <div class="qs-panel-inner">
+        <div class="qs-eyebrow">My Language Quest</div>
+        <div class="qs-title">Nadie hace este viaje solo</div>
+        <p class="qs-lead">
+          Acompañamos a familias de México y España en la experiencia de estudiar un año escolar en el extranjero.
+          No somos una plataforma de reservas: <strong>hay personas con nombre y apellido detrás de cada
+          estudiante</strong>, desde la primera reunión hasta la revalidación de los estudios a la vuelta.
+        </p>
+        <div class="qs-pilares">
+          <div class="qs-pilar"><div class="qs-pilar-icon">👩‍💼</div><div><div class="qs-pilar-title">Un asesor asignado</div><div class="qs-pilar-desc">La misma persona de principio a fin: nada de tickets ni centralitas.</div></div></div>
+          <div class="qs-pilar"><div class="qs-pilar-icon">🧭</div><div><div class="qs-pilar-title">Un gestor estudiantil en destino</div><div class="qs-pilar-desc">Tutorías, notas oficiales cada trimestre e informe mensual a los padres.</div></div></div>
+          <div class="qs-pilar"><div class="qs-pilar-icon">🏠</div><div><div class="qs-pilar-title">Un solo hispanohablante por familia</div><div class="qs-pilar-desc">Garantizado, para que la inmersión sea real desde el primer día.</div></div></div>
+          <div class="qs-pilar"><div class="qs-pilar-icon">📞</div><div><div class="qs-pilar-title">Atención 24 h, aquí y allí</div><div class="qs-pilar-desc">Emergencias cubiertas en México y en destino, todo el curso.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qs-chapters-head">
+    <div class="qs-chapters-title">Cómo se vive el curso</div>
+    <div class="qs-chapters-sub">De la maleta en casa a la vida de instituto en Canadá</div>
+  </div>
+  <div class="qs-chapters">
+    <div class="qs-chapter">
+      <div class="qs-chapter-media">
+        <img src="https://aescobarnic.github.io/Propuestas/img/mlq-equipaje-salida.jpg" style="object-position:center 12%;" alt="Estudiante con su equipaje el día de la salida" loading="lazy">
+        <div class="qs-chapter-step">Antes de salir</div>
+      </div>
+      <div class="qs-chapter-body">
+        <div class="qs-chapter-title">Todo resuelto antes de la maleta</div>
+        <div class="qs-chapter-text">Entrevista, elección de distrito, matrícula, familia anfitriona y permiso de estudios. También te ayudamos a encontrar los vuelos.</div>
+      </div>
+    </div>
+    <div class="qs-chapter">
+      <div class="qs-chapter-media">
+        <img src="https://aescobarnic.github.io/Propuestas/img/mlq-salida-pista.jpg" style="object-position:center 8%;" alt="Estudiantes de My Language Quest el día de la salida" loading="lazy">
+        <div class="qs-chapter-step">El día de la salida</div>
+      </div>
+      <div class="qs-chapter-body">
+        <div class="qs-chapter-title">Salida acompañada</div>
+        <div class="qs-chapter-text">Orientación previa en Ciudad de México u online y recibimiento en el aeropuerto de destino el día de la llegada.</div>
+      </div>
+    </div>
+    <div class="qs-chapter">
+      <div class="qs-chapter-media">
+        <img src="https://aescobarnic.github.io/Propuestas/img/mlq-vida-social.jpg" style="object-position:center 22%;" alt="Estudiante con sus nuevas amigas en un partido del instituto" loading="lazy">
+        <div class="qs-chapter-step">La vida allí</div>
+      </div>
+      <div class="qs-chapter-body">
+        <div class="qs-chapter-title">Un curso, no unas vacaciones</div>
+        <div class="qs-chapter-text">Instituto, clases de arte, proyectos y amigos nuevos. Con supervisión local, acompañamiento psicológico y cambio de familia si hiciera falta.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 5. OPCIONES RECOMENDADAS ============ -->
+  <div class="section-title"><h2>Opciones recomendadas</h2></div>
+  <div class="alert-box">
+    <div class="alert-icon">✏️</div>
+    <div class="alert-text"><strong>Cómo hemos elegido:</strong> hemos buscado en Columbia Británica los colegios públicos donde Juan Carlos pueda seguir dibujando, ilustrar y animar a buen nivel dentro del horario escolar, y salir del año con piezas nuevas para el portafolio que pedirán las escuelas de arte. Las tres opciones cumplen; Langley es la que tiene un historial más claro hacia CalArts.</div>
+  </div>
+  <div class="opciones-grid tres">
+    <div class="opcion-card recomendada">
+      <div class="badge-rec">★ RECOMENDADA</div>
+      <div class="opcion-foto"><img src="https://en.wikipedia.org/wiki/Special:FilePath/Fort_Langley_Community_Hall.jpg?width=1200" style="object-position:center 50%;" alt="Fort Langley, el pueblo histórico donde está Langley Fine Arts School" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://en.wikipedia.org/wiki/Special:FilePath/Fort_Langley_Storehouse.jpg?width=1200';}else{this.parentNode.style.display='none';}"></div>
+      <div class="opcion-header">
+        <div class="opcion-num">Opción 01</div>
+        <div class="opcion-distrito">Langley School District</div>
+        <div class="opcion-loc">📍 Langley · Área de Vancouver · Columbia Británica</div>
+        <div class="precio-chip"><span class="val">24.400 €</span><span class="desc">/ año · vuelos no incl.</span></div>
+        <div class="precio-usd">≈ 27.300 USD</div>
+      </div>
+      <div class="opcion-body"><div class="colegios">
+        <div class="colegio">
+          <div class="colegio-top"><div class="colegio-nombre">Langley Fine Arts School</div><div class="colegio-meta"><span class="tag pub">Público</span><span class="tag info">Colegio de bellas artes</span><span class="tag info">~900 alumnos</span><span class="tag info">Fort Langley</span></div></div>
+          <details open><summary>Por qué es ideal para Juan Carlos</summary><div class="colegio-razon">Un instituto público dedicado por completo a las artes. En los cursos superiores cada alumno se especializa en una disciplina, y en artes visuales se entra presentando portafolio: con seis años de trabajo detrás, Juan Carlos llega como un candidato natural. Lo más importante para su meta: sus graduados entran de forma habitual en las grandes escuelas de arte de Norteamérica y Europa, como <strong>CalArts</strong>, Rhode Island School of Design, School of the Art Institute of Chicago, Parsons o MICA. Es decir, sus profesores saben exactamente qué portafolio piden esas escuelas. El colegio tiene además teatro propio, el Chief Sepass Theatre, y está en Fort Langley, un pueblo histórico junto al río Fraser.</div></details>
+          <div class="colegio-web-wrap"><a class="colegio-web" href="https://www.sd35.bc.ca/lfas" target="_blank" rel="noopener">🌐 Visitar la web del colegio</a></div>
+        </div>
+        <div class="colegio">
+          <div class="colegio-top"><div class="colegio-nombre">D.W. Poppy Secondary</div><div class="colegio-meta"><span class="tag pub">Público</span><span class="tag info">Grade 8 a 12</span><span class="tag info">Centro de Langley</span></div></div>
+          <details><summary>Por qué es ideal para Juan Carlos</summary><div class="colegio-razon">La alternativa dentro del distrito si quiere llevar sus personajes a la pantalla. Ofrece diseño de videojuegos 3D y desarrollo de medios digitales, además de teatro musical. En el distrito se imparten también cursos de animación por ordenador, stop motion y diseño gráfico y web, y los alumnos internacionales pueden acceder a todos los programas igual que los canadienses.</div></details>
+          <div class="colegio-web-wrap"><a class="colegio-web" href="https://www.sd35.bc.ca/dwps" target="_blank" rel="noopener">🌐 Visitar la web del colegio</a></div>
+        </div>
+      </div></div>
+      <div class="match-bar"><span class="match-tag">Historial hacia CalArts</span><span class="match-tag">Especialidad en artes visuales</span><span class="match-tag">Entrada con portafolio</span><span class="match-tag">Videojuegos 3D y medios digitales</span></div>
+    </div>
+    <div class="opcion-card">
+      <div class="opcion-foto"><img src="https://en.wikipedia.org/wiki/Special:FilePath/Kelowna_Skyline.jpg?width=1200" style="object-position:center 50%;" alt="El centro de Kelowna junto al lago Okanagan" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://en.wikipedia.org/wiki/Special:FilePath/Mission_Creek_near_pedestrian_overpass_at_Lions_Park_Kelowna_BC_Canada.jpg?width=1200';}else{this.parentNode.style.display='none';}"></div>
+      <div class="opcion-header">
+        <div class="opcion-num">Opción 02</div>
+        <div class="opcion-distrito">Central Okanagan Public Schools</div>
+        <div class="opcion-loc">📍 Kelowna · Valle del Okanagan · Columbia Británica</div>
+        <div class="precio-chip"><span class="val">24.100 €</span><span class="desc">/ año · vuelos no incl.</span></div>
+        <div class="precio-usd">≈ 27.000 USD</div>
+      </div>
+      <div class="opcion-body"><div class="colegios">
+        <div class="colegio">
+          <div class="colegio-top"><div class="colegio-nombre">Mount Boucherie Secondary</div><div class="colegio-meta"><span class="tag pub">Público</span><span class="tag info">Grade 9 a 12</span><span class="tag info">~1.800 alumnos</span><span class="tag info">West Kelowna</span></div></div>
+          <details open><summary>Por qué es ideal para Juan Carlos</summary><div class="colegio-razon">El único de la propuesta con una asignatura de cómic, justo lo que Juan Carlos hace desde pequeño. <strong>Comic Arts</strong> combina dibujo tradicional e ilustración digital y trabaja diseño de personajes, narrativa secuencial e ilustración de novela gráfica; se puede repetir con proyectos cada vez más avanzados. Lo completa con Computer Animation, donde se modela en 3D con Autodesk Maya y en el último curso se trabaja por portafolio, Media Arts &amp; Digital Photography, que incluye ilustración, diseño y animación, y una asignatura de cine.</div></details>
+          <div class="colegio-web-wrap"><a class="colegio-web" href="https://mbs.sd23.bc.ca" target="_blank" rel="noopener">🌐 Visitar la web del colegio</a></div>
+        </div>
+        <div class="colegio">
+          <div class="colegio-top"><div class="colegio-nombre">Kelowna Secondary School</div><div class="colegio-meta"><span class="tag pub">Público</span><span class="tag info">Grade 10 a 12</span><span class="tag info">~1.800 alumnos</span><span class="tag info">Centro de Kelowna</span></div></div>
+          <details><summary>Por qué es ideal para Juan Carlos</summary><div class="colegio-razon">Un instituto grande en pleno centro de Kelowna, junto al campus de Okanagan College. Para Juan Carlos tiene diseño gráfico, animación por ordenador, desarrollo de videojuegos, Art Studio, fotografía digital y producción de vídeo: un abanico amplio para combinar el dibujo con las herramientas digitales.</div></details>
+          <div class="colegio-web-wrap"><a class="colegio-web" href="https://kss.sd23.bc.ca" target="_blank" rel="noopener">🌐 Visitar la web del colegio</a></div>
+        </div>
+      </div></div>
+      <div class="match-bar"><span class="match-tag">Comic Arts y novela gráfica</span><span class="match-tag">Animación 3D con Maya</span><span class="match-tag">Inmersión total en inglés</span><span class="match-tag">Lago y naturaleza</span></div>
+    </div>
+    <div class="opcion-card">
+      <div class="opcion-foto"><img src="https://en.wikipedia.org/wiki/Special:FilePath/Burnaby_highrises_across_Deer_Lake.JPG?width=1200" style="object-position:center 50%;" alt="Burnaby visto desde el lago Deer Lake" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://en.wikipedia.org/wiki/Special:FilePath/View_from_Burnaby_Mountain1.jpg?width=1200';}else{this.parentNode.style.display='none';}"></div>
+      <div class="opcion-header">
+        <div class="opcion-num">Opción 03</div>
+        <div class="opcion-distrito">Burnaby School District</div>
+        <div class="opcion-loc">📍 Burnaby · A 20 minutos de Vancouver · Columbia Británica</div>
+        <div class="precio-chip"><span class="val">26.900 €</span><span class="desc">/ año · vuelos no incl.</span></div>
+        <div class="precio-usd">≈ 30.100 USD</div>
+      </div>
+      <div class="opcion-body"><div class="colegios">
+        <div class="colegio">
+          <div class="colegio-top"><div class="colegio-nombre">Burnaby North Secondary</div><div class="colegio-meta"><span class="tag pub">Público</span><span class="tag info">Grade 8 a 12</span><span class="tag info">~1.800 alumnos</span><span class="tag info">Edificio nuevo</span></div></div>
+          <details open><summary>Por qué es ideal para Juan Carlos</summary><div class="colegio-razon">Tiene animación en los dos cursos que haría Juan Carlos. <strong>Animation 11</strong> une el dibujo tradicional con Photoshop, Animate, After Effects, Blender y Procreate Dreams, y <strong>Animation 12</strong> va del concepto y el storyboard a la animación final, construyendo un portafolio para estudios superiores. Suma Studio Arts 2D de dibujo y pintura, Graphic Production con Illustrator y AP Studio Art con portafolio de dibujo, de nivel universitario. Estrenó edificio en 2024.</div></details>
+          <div class="colegio-web-wrap"><a class="colegio-web" href="https://north.burnabyschools.ca" target="_blank" rel="noopener">🌐 Visitar la web del colegio</a></div>
+        </div>
+        <div class="colegio">
+          <div class="colegio-top"><div class="colegio-nombre">Burnaby South Secondary</div><div class="colegio-meta"><span class="tag pub">Público</span><span class="tag info">Grade 8 a 12</span><span class="tag info">~1.850 alumnos</span></div></div>
+          <details><summary>Por qué es ideal para Juan Carlos</summary><div class="colegio-razon">Su Drawing &amp; Painting 11 y 12 está pensado para preparar estudios de arte en gráficos, animación, videojuegos e ilustración, y ofrece AP Studio Art Drawing, de nivel universitario. Desde cualquier instituto, además, los alumnos de Grade 11 y 12 pueden cursar el programa de artes gráficas del distrito tres tardes por semana, con ilustración, animación 2D y las herramientas de Adobe.</div></details>
+          <div class="colegio-web-wrap"><a class="colegio-web" href="https://south.burnabyschools.ca" target="_blank" rel="noopener">🌐 Visitar la web del colegio</a></div>
+        </div>
+      </div></div>
+      <div class="match-bar"><span class="match-tag">Animación 11 y 12</span><span class="match-tag">AP Studio Art</span><span class="match-tag">Programa de artes gráficas</span><span class="match-tag">Junto a Vancouver</span></div>
+    </div>
+  </div>
+  <p class="opciones-nota">El colegio definitivo lo asigna cada distrito según las plazas disponibles y la zona de la familia anfitriona. Pediremos expresamente estos centros por el perfil artístico de Juan Carlos y te acompañaremos en la preparación del portafolio que haga falta. Precios en euros por año escolar completo, sin vuelos y sujetos a la confirmación de tarifas de cada distrito; la equivalencia en dólares es orientativa, al cambio de referencia de diciembre de 2026 (1 € ≈ 1,12 USD).</p>
+
+  <div class="compare-wrap">
+    <div class="compare-title">Las tres opciones, cara a cara</div>
+    <div class="compare-scroll">
+      <table class="compare">
+        <thead><tr><th></th><th>Langley ★</th><th>Central Okanagan</th><th>Burnaby</th></tr></thead>
+        <tbody>
+          <tr><td>Entorno</td><td>Pueblo histórico a 45 km de Vancouver</td><td>Kelowna, ciudad junto al lago Okanagan</td><td>Ciudad a 20 minutos del centro de Vancouver</td></tr>
+          <tr><td>Lo más fuerte</td><td>Colegio de bellas artes con graduados en CalArts</td><td>Comic Arts y novela gráfica</td><td>Animación 11 y 12 con portafolio</td></tr>
+          <tr><td>Dibujo e ilustración</td><td>Especialidad de artes visuales con portafolio</td><td>Comic Arts, dibujo y pintura</td><td>Studio Arts 2D y AP Studio Art Drawing</td></tr>
+          <tr><td>Animación y digital</td><td>Videojuegos 3D y medios digitales</td><td>Animación 3D con Maya y media arts</td><td>Photoshop, Animate, After Effects y Blender</td></tr>
+          <tr><td>Precio</td><td><strong>24.400 €</strong> · ≈ 27.300 USD</td><td><strong>24.100 €</strong> · ≈ 27.000 USD</td><td><strong>26.900 €</strong> · ≈ 30.100 USD</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="qs-chapters-head">
+    <div class="qs-chapters-title">Tres destinos para crear</div>
+    <div class="qs-chapters-sub">Lo que Juan Carlos encontrará fuera del colegio, siempre en Columbia Británica, la provincia con el invierno más suave de Canadá</div>
+  </div>
+  <div class="qs-chapters">
+    <div class="qs-chapter">
+      <div class="qs-chapter-media">
+        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Fort_Langley_Storehouse.jpg?width=900" style="object-position:center 50%;" alt="El fuerte histórico que da nombre a Fort Langley" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://en.wikipedia.org/wiki/Special:FilePath/Fort_Langley_Community_Hall.jpg?width=900';}else{this.style.display='none';}">
+        <div class="qs-chapter-step">Langley</div>
+      </div>
+      <div class="qs-chapter-body">
+        <div class="qs-chapter-title">Un pueblo con historia junto a Vancouver</div>
+        <div class="qs-chapter-text">Fort Langley, donde está el colegio de bellas artes, es un pueblo histórico a orillas del río Fraser. Vancouver, uno de los grandes centros de animación y videojuegos del mundo, queda a menos de una hora.</div>
+      </div>
+    </div>
+    <div class="qs-chapter">
+      <div class="qs-chapter-media">
+        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Mission_Creek_near_pedestrian_overpass_at_Lions_Park_Kelowna_BC_Canada.jpg?width=900" style="object-position:center 50%;" alt="Parque junto a Mission Creek en Kelowna" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://en.wikipedia.org/wiki/Special:FilePath/Kelowna_Skyline.jpg?width=900';}else{this.style.display='none';}">
+        <div class="qs-chapter-step">Kelowna</div>
+      </div>
+      <div class="qs-chapter-body">
+        <div class="qs-chapter-title">Lago, montaña y una escena creativa</div>
+        <div class="qs-chapter-text">Una ciudad de tamaño medio en el valle del Okanagan, con lago, montañas y vida al aire libre. Okanagan College imparte en el centro un diploma de animación, señal de que el sector también tiene sitio aquí.</div>
+      </div>
+    </div>
+    <div class="qs-chapter">
+      <div class="qs-chapter-media">
+        <img src="https://en.wikipedia.org/wiki/Special:FilePath/View_from_Burnaby_Mountain1.jpg?width=900" style="object-position:center 50%;" alt="Vista desde Burnaby Mountain" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://en.wikipedia.org/wiki/Special:FilePath/Burnaby_highrises_across_Deer_Lake.JPG?width=900';}else{this.style.display='none';}">
+        <div class="qs-chapter-step">Burnaby</div>
+      </div>
+      <div class="qs-chapter-body">
+        <div class="qs-chapter-title">La gran ciudad a un paso</div>
+        <div class="qs-chapter-text">A 20 minutos del centro de Vancouver, con museos, galerías, festivales de cine y animación y algunas de las escuelas de arte digital más reconocidas de Canadá.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foto-creditos">Fotografías de destino: Wikimedia Commons (licencias Creative Commons y dominio público)</div>
+
+  <!-- ============ 6. VISADO Y VUELOS ============ -->
+  <div class="section-title"><h2>Visado, documentación y vuelos</h2></div>
+  <div class="info-blocks">
+    <div class="info-block">
+      <div class="info-block-icon">🛂</div>
+      <div class="info-block-title">Permiso de estudios · Study Permit</div>
+      <div class="info-block-text">MLQ gestiona de principio a fin el <strong>permiso de estudios</strong>, que incluye la autorización de entrada a Canadá.
+        <ul><li>Preparación del expediente y seguimiento de la solicitud</li><li>Carta de aceptación y custodia del distrito</li><li>Tasas de gobierno y biométricos a cargo de la familia</li></ul>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-icon">✈</div>
+      <div class="info-block-title">Vuelos desde México</div>
+      <div class="info-block-text">Los vuelos <strong>no están incluidos en el precio</strong>, pero nos encargamos de buscarlos contigo.
+        <ul><li>Salida desde Cancún u otro aeropuerto de México</li><li>Ajustados a las fechas de inicio y fin de curso del distrito</li><li>Recibimiento en el aeropuerto de Vancouver o Kelowna incluido</li></ul>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-icon">📄</div>
+      <div class="info-block-title">Documentación desde México</div>
+      <div class="info-block-text">Te acompañamos en todos los trámites previos a la salida.
+        <ul><li>Pasaporte mexicano vigente durante todo el programa</li><li>Formato SAM sellado por el INM para salir del país sin los padres</li><li>Firma de ambos padres en los trámites del menor</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 7. EL PROGRAMA INCLUYE ============ -->
+  <div class="section-title"><h2>El programa incluye</h2></div>
+  <div class="includes-wrap">
+    <div class="includes-head"><h3>📋 Todo lo que cubre My Language Quest</h3></div>
+    <div class="includes-body">
+      <div class="includes-grid">
+        <div>
+          <div class="col-title">Antes del viaje</div>
+          <ul class="inc-list">
+            <li>Reunión inicial con padres o tutores</li>
+            <li>Prueba de inglés y entrevista personal online</li>
+            <li>Propuesta personalizada de distrito y colegios</li>
+            <li>Inscripción y matriculación en el distrito</li>
+            <li>Familia anfitriona en pensión completa</li>
+            <li>Un único estudiante hispanohablante por familia</li>
+            <li>Seguro médico y de accidentes</li>
+            <li>Libros (algunas asignaturas)</li>
+            <li>Gestión del permiso de estudios<small>Tasas de gobierno y biométricos a cargo de la familia</small></li>
+            <li>Asesoría para pasaporte y Formato SAM<small>El trámite ante el INM lo realiza la familia</small></li>
+            <li>Ayuda en la búsqueda de vuelos<small>El coste de los vuelos corre a cargo de la familia</small></li>
+            <li>Orientación previa al viaje en Ciudad de México u online</li>
+            <li>Welcome pack sorpresa de My Language Quest</li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-title">Durante el viaje</div>
+          <ul class="inc-list">
+            <li>Recibimiento en aeropuerto y traslado a la familia</li>
+            <li>Asesoramiento en elección de asignaturas, pensando en la revalidación y en el portafolio</li>
+            <li>Clases de inglés Cambridge y libro incluido</li>
+            <li>Supervisión local: visitas, tutorías y emergencias 24 h</li>
+            <li>Acompañamiento psicológico</li>
+            <li>Atención de emergencias 24 h desde México y España</li>
+            <li>Apoyo para inscribirse en clubes de arte y extraescolares</li>
+            <li>Gestión de cambio de familia si fuera necesario</li>
+          </ul>
+          <div class="col-title" style="margin-top:24px;">Después del viaje</div>
+          <ul class="inc-list">
+            <li>Revalidación de estudios ante la SEP</li>
+            <li>Validación de notas y apostilla de La Haya</li>
+            <li>Dossier final detallando la experiencia</li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-title">No incluido</div>
+          <ul class="inc-list no">
+            <li>Vuelos de ida y vuelta</li>
+            <li>Tasas de gobierno del permiso de estudios y biométricos</li>
+            <li>Tasas de exámenes opcionales (AP, Cambridge avanzado)</li>
+            <li>Materiales de arte y cursos o academias con suplemento</li>
+            <li>Ordenador, tableta gráfica y licencias de software</li>
+            <li>Ropa de invierno</li>
+            <li>Teléfono celular y datos</li>
+            <li>Pasaporte y su renovación</li>
+            <li>Actividades extracurriculares de pago</li>
+            <li>Excursiones y viajes escolares</li>
+            <li>Fotografía escolar y anuario</li>
+            <li>Transporte local mensual</li>
+            <li>Todo aquello que no esté especificado expresamente en el apartado &laquo;El programa incluye&raquo;</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gestor-wrap">
+        <div class="gestor-title">Gestor estudiantil · se encarga de</div>
+        <div class="gestor-grid">
+          <div class="gestor-item">Seguimiento personalizado del desempeño</div>
+          <div class="gestor-item">Información a padres mensualmente</div>
+          <div class="gestor-item">Notas oficiales cada trimestre</div>
+          <div class="gestor-item">Asesoría en cambio de asignaturas</div>
+          <div class="gestor-item">Todas las tutorías necesarias</div>
+          <div class="gestor-item">Reuniones con padres y estudiante</div>
+          <div class="gestor-item">Apoyo en actividades extraescolares</div>
+          <div class="gestor-item">Resolución de situaciones con familia o centro</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 8. FORMAS DE PAGO ============ -->
+  <div class="section-title"><h2>Formas de pago</h2></div>
+  <div class="payment-wrap">
+    <div class="payment-inner">
+      <div class="pay-title">💳 Condiciones económicas</div>
+      <div class="pay-subtitle">Importes en euros, con su equivalencia orientativa en dólares estadounidenses. Dos vías de pago, a elegir por la familia.</div>
+
+      <div class="pay-route">
+        <div class="pay-route-head"><span class="pay-route-icon">🏦</span><span class="pay-route-title">Opción A · Pago fraccionado</span></div>
+        <div class="pay-route-sub">El importe íntegro debe estar abonado antes del 10 de abril de 2027.</div>
+        <div class="pay-entrada">
+          <div class="pay-entrada-num">3.500 €</div>
+          <div class="pay-entrada-txt"><strong>Primer pago a la firma del contrato</strong> (≈ 3.910 USD). Reserva la plaza e inicia la tramitación con el distrito.</div>
+        </div>
+        <div class="pay-cols">
+          <div class="pay-col">
+            <div class="pay-col-title">Paso 2 · Aceptación en el programa</div>
+            <div class="pay-step"><div class="pay-step-num">Langley</div><div class="pay-step-title">9.760 €</div><div class="pay-step-desc">40 % del importe · ≈ 10.900 USD</div></div>
+            <div class="pay-step"><div class="pay-step-num">Central Okanagan</div><div class="pay-step-title">9.640 €</div><div class="pay-step-desc">40 % del importe · ≈ 10.770 USD</div></div>
+            <div class="pay-step"><div class="pay-step-num">Burnaby</div><div class="pay-step-title">10.760 €</div><div class="pay-step-desc">40 % del importe · ≈ 12.020 USD</div></div>
+          </div>
+          <div class="pay-col">
+            <div class="pay-col-title">Paso 3 · Resto del importe</div>
+            <div class="pay-step"><div class="pay-step-num">Langley</div><div class="pay-step-title">11.140 €</div><div class="pay-step-desc">Antes del 10 de abril de 2027 · ≈ 12.440 USD</div></div>
+            <div class="pay-step"><div class="pay-step-num">Central Okanagan</div><div class="pay-step-title">10.960 €</div><div class="pay-step-desc">Antes del 10 de abril de 2027 · ≈ 12.240 USD</div></div>
+            <div class="pay-step"><div class="pay-step-num">Burnaby</div><div class="pay-step-title">12.640 €</div><div class="pay-step-desc">Antes del 10 de abril de 2027 · ≈ 14.120 USD</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pay-route">
+        <div class="pay-route-head"><span class="pay-route-icon">✅</span><span class="pay-route-title">Opción B · Pago completo</span></div>
+        <div class="pay-route-sub">Primer pago a la firma y el resto en un único pago a la aceptación.</div>
+        <div class="pay-cols">
+          <div class="pay-col">
+            <div class="pay-col-title">Paso 1 · Firma del contrato</div>
+            <div class="pay-step"><div class="pay-step-title">3.500 €</div><div class="pay-step-desc">≈ 3.910 USD, igual en las tres opciones</div></div>
+          </div>
+          <div class="pay-col">
+            <div class="pay-col-title">Paso 2 · Aceptación</div>
+            <div class="pay-step"><div class="pay-step-num">Langley</div><div class="pay-step-title">20.900 €</div><div class="pay-step-desc">≈ 23.350 USD</div></div>
+            <div class="pay-step"><div class="pay-step-num">Central Okanagan</div><div class="pay-step-title">20.600 €</div><div class="pay-step-desc">≈ 23.010 USD</div></div>
+            <div class="pay-step"><div class="pay-step-num">Burnaby</div><div class="pay-step-title">23.400 €</div><div class="pay-step-desc">≈ 26.140 USD</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pay-note">Los pagos pueden hacerse en euros o en su equivalente en dólares o pesos al cambio del día del pago. El seguro de anulación e interrupción es opcional, debe contratarse y abonarse en el momento de la firma del contrato y no es reembolsable bajo ninguna circunstancia; tu asesor te indica su importe. Las inscripciones tardías deben cumplir con los plazos de pago ya pasados en el momento de la inscripción.</div>
+    </div>
+  </div>
+
+  <!-- ============ 9. SIGUIENTES PASOS ============ -->
+  <div class="section-title"><h2>Siguientes pasos</h2></div>
+  <div class="steps-wrap">
+    <div class="steps-inner">
+      <div class="steps-title">¿Cómo seguimos?</div>
+      <div class="steps-sub">Del sí a la salida hacia Canadá, paso a paso</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-title">Eligen su opción</div><div class="step-desc">Nos confirman el distrito que más les convence de los tres propuestos.</div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-title">Firma y reserva</div><div class="step-desc">Firma del contrato y primer pago. Solicitamos la plaza pidiendo los colegios con mejor arte.</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-title">Portafolio y matrícula</div><div class="step-desc">Preparamos el portafolio que pida el colegio, la matrícula, las asignaturas de arte y la familia anfitriona.</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-title">Visado y viaje</div><div class="step-desc">Tramitamos el permiso de estudios, te guiamos con el Formato SAM y buscamos contigo los vuelos.</div></div>
+      </div>
+      <div class="cta-line">Las plazas internacionales de cada distrito se asignan por orden de solicitud, y los programas con portafolio tienen plazos propios: cuanto antes se reserve, más fácil es conseguir el colegio que queremos para Juan Carlos.</div>
+      <div class="pasos-cta-wrap">
+        <a class="pasos-cta" href="https://wa.me/34659666387?text=Hola%2C%20hemos%20revisado%20la%20propuesta%20de%20Canad%C3%A1%20para%20Juan%20Carlos%20y%20queremos%20confirmar%20la%20siguiente%20opci%C3%B3n%3A%20" target="_blank" rel="noopener">🍁 Confirmar mi opción</a>
+        <a class="pasos-cta pasos-cta-alt" href="https://asesoramientosmlq.zohobookings.eu/mylanguagequest" target="_blank" rel="noopener">📅 Agendar llamada con mi asesor</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ 10. FOOTER ============ -->
+<div class="footer">
+  <div class="footer-logo">MY LANGUAGE QUEST</div>
+  <div class="footer-tag">Explore · Learn · Grow</div>
+  <div class="footer-meta">
+    Propuesta personalizada para Juan Carlos · Canadá · Curso 2027/28<br>
+    Precios en euros con equivalencia orientativa en dólares, sin vuelos, sujetos a disponibilidad de plaza, confirmación del distrito escolar y variación del tipo de cambio.
+  </div>
+</div>
+
+<script>
+(function(){
+  var d=document, root=d.documentElement;
+  if(!('IntersectionObserver' in window)){root.className=root.className.replace(' js-anim','');return;}
+
+  /* Barra de progreso */
+  var bar=d.createElement('div'); bar.className='progress-bar'; d.body.appendChild(bar);
+  var ticking=false;
+  function progress(){
+    var h=d.documentElement.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(h>0?Math.min(window.scrollY/h,1):0)+')';
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(progress);}},{passive:true});
+  progress();
+
+  /* Escalonado de las pills del hero */
+  Array.prototype.forEach.call(d.querySelectorAll('.hero-pill'),function(el,i){
+    el.style.animationDelay=(0.36+i*0.06)+'s';
+  });
+
+  /* Aparición al hacer scroll */
+  var groups=[
+    ['.section-title','reveal'],
+    ['.intro-text','reveal'],
+    ['.intro-point','reveal'],
+    ['.qs-hero','reveal-zoom'],
+    ['.qs-chapters-head','reveal'],
+    ['.qs-chapter','reveal'],
+    ['.alert-box','reveal'],
+    ['.opcion-card','reveal'],
+    ['.info-block','reveal'],
+    ['.includes-wrap','reveal-zoom'],
+    ['.payment-wrap','reveal-zoom'],
+    ['.steps-wrap','reveal-zoom']
+  ];
+  groups.forEach(function(g){
+    Array.prototype.forEach.call(d.querySelectorAll(g[0]),function(el,i){
+      el.classList.add(g[1]);
+      el.style.transitionDelay=Math.min(i*0.09,0.36)+'s';
+    });
+  });
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  Array.prototype.forEach.call(d.querySelectorAll('.reveal,.reveal-zoom'),function(el){io.observe(el);});
+
+})();
+</script>
+<!-- MLQ tracking -->
+<script>
+(function () {
+  var URL_TRACKING = 'https://script.google.com/macros/s/AKfycbygwC8SbNtpdSo9sEEyAOYnZR-7ui1jgk-7wF9gOhM5kJs2qLgBxhQI7MJHutokDSFajA/exec';
+  if (URL_TRACKING.indexOf('http') !== 0) return;
+
+  var archivo    = (location.pathname.split('/').pop() || 'index.html');
+  var estudiante = archivo.replace(/\.html?$/i, '').replace(/-/g, ' ');
+  var programa   = (document.title.split('·')[0] || '').trim();
+  var sesion     = Math.random().toString(36).slice(2, 10);
+
+  function enviar(evento, valor) {
+    var qs = '?evento=' + encodeURIComponent(evento) +
+             '&valor=' + encodeURIComponent(valor || '') +
+             '&archivo=' + encodeURIComponent(archivo) +
+             '&estudiante=' + encodeURIComponent(estudiante) +
+             '&programa=' + encodeURIComponent(programa) +
+             '&sesion=' + sesion +
+             '&referrer=' + encodeURIComponent(document.referrer || '') +
+             '&ua=' + encodeURIComponent(navigator.userAgent) +
+             '&t=' + Date.now();
+    try {
+      if (window.fetch) {
+        fetch(URL_TRACKING + qs, { mode: 'no-cors', keepalive: true });
+      } else {
+        new Image().src = URL_TRACKING + qs;
+      }
+    } catch (e) {}
+  }
+
+  // 1. Apertura (una vez por pestaña, no se repite al recargar)
+  try {
+    if (!sessionStorage.getItem('mlq_open_' + archivo)) {
+      sessionStorage.setItem('mlq_open_' + archivo, '1');
+      enviar('apertura');
+    }
+  } catch (e) { enviar('apertura'); }
+
+  // 2. Tiempo ACTIVO (solo cuenta con la pestaña visible)
+  var activo = 0, marca = Date.now(), visible = !document.hidden, hito30 = false;
+
+  function acumular() {
+    if (visible) activo += Date.now() - marca;
+    marca = Date.now();
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    acumular();
+    visible = !document.hidden;
+  });
+
+  setInterval(function () {
+    acumular();
+    if (!hito30 && activo >= 30000) {
+      hito30 = true;
+      enviar('lectura_30s');
+    }
+  }, 1000);
+
+  // 3. Hitos de scroll 25 / 50 / 75 / 100
+  var hitos = [25, 50, 75, 100], enviados = {};
+
+  function revisarScroll() {
+    var alto = document.documentElement.scrollHeight - window.innerHeight;
+    var pct  = alto <= 0 ? 100 : Math.round((window.pageYOffset / alto) * 100);
+    for (var i = 0; i < hitos.length; i++) {
+      var h = hitos[i];
+      if (pct >= h && !enviados[h]) {
+        enviados[h] = true;
+        enviar('scroll_' + h);
+      }
+    }
+  }
+
+  window.addEventListener('scroll', revisarScroll, { passive: true });
+  window.addEventListener('resize', revisarScroll, { passive: true });
+  setTimeout(revisarScroll, 1500);
+
+  // 4. Salida: segundos activos totales de la sesión
+  var cerrado = false;
+  function alSalir() {
+    if (cerrado) return;
+    cerrado = true;
+    acumular();
+    enviar('salida', Math.round(activo / 1000));
+  }
+  window.addEventListener('pagehide', alSalir);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { acumular(); }
+  });
+})();
+</script>
+</body>
+</html>
