@@ -43,8 +43,8 @@ a{color:inherit;}
 .oc{background:#fff;border-radius:16px;border:1.5px solid var(--gray-border);overflow:hidden;box-shadow:0 2px 16px rgba(0,51,102,.06);display:flex;flex-direction:column;text-decoration:none;transition:transform .2s;}
 .oc:hover{transform:translateY(-3px);}
 .oc.rec{border:2px solid var(--green);box-shadow:0 6px 26px rgba(76,158,12,.18);}
-.oc-img{height:170px;background:linear-gradient(135deg,#0b2a52,#3d4f62);position:relative;}
-.oc-img img{width:100%;height:100%;object-fit:cover;}
+.oc-img{aspect-ratio:3/2;background:linear-gradient(135deg,#0b2a52,#3d4f62);position:relative;overflow:hidden;}
+.oc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .oc-badge{position:absolute;top:12px;left:12px;background:var(--green);color:#fff;font-size:10px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;border-radius:20px;padding:5px 11px;}
 .oc-num{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);color:#fff;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:13px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
 .oc-b{padding:18px 18px 20px;flex:1;display:flex;flex-direction:column;}
@@ -56,17 +56,17 @@ a{color:inherit;}
 .oc-p b{font-family:'Josefin Sans',sans-serif;font-size:24px;color:var(--blue);}
 /* school section */
 .sch{background:#fff;border-radius:18px;border:1.5px solid var(--gray-border);box-shadow:0 2px 18px rgba(0,51,102,.07);overflow:hidden;margin-bottom:34px;}
-.sch-hero{position:relative;height:330px;background:linear-gradient(135deg,#0b2a52,#3d4f62);}
-.sch-hero img{width:100%;height:100%;object-fit:cover;}
+.sch-hero{position:relative;overflow:hidden;aspect-ratio:21/9;max-height:480px;width:100%;background:linear-gradient(135deg,#0b2a52,#3d4f62);}
+.sch-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .sch-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78) 100%);}
 .sch-ht{position:absolute;left:30px;right:30px;bottom:24px;z-index:2;color:#fff;}
 .sch-ht .k{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;opacity:.85;margin-bottom:6px;}
 .sch-ht h3{font-family:'Josefin Sans',sans-serif;font-size:34px;font-weight:700;line-height:1.05;}
 .sch-ht .loc{font-size:13.5px;margin-top:6px;opacity:.9;}
 .sch-flag{position:absolute;top:18px;left:18px;z-index:2;background:var(--green);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;border-radius:20px;padding:6px 13px;}
-.gal{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff;}
-.gal div{height:190px;background:linear-gradient(135deg,#dce8f5,#f0f2f6);overflow:hidden;}
-.gal img{width:100%;height:100%;object-fit:cover;}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;}
+.gal div{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#dce8f5,#f0f2f6);overflow:hidden;}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .sch-grid{display:grid;grid-template-columns:1.35fr .9fr;}
 .sch-main{padding:28px 30px;}
 .sch-side{padding:28px 26px;background:var(--gray-card);border-left:1px solid var(--gray-border);}
@@ -147,7 +147,7 @@ a{color:inherit;}
 .footer{text-align:center;padding:26px 24px 40px;font-size:11.5px;color:var(--text-light);line-height:1.7;}
 .footer strong{color:var(--blue);}
 @media(max-width:900px){.ov{grid-template-columns:1fr;}.sch-grid{grid-template-columns:1fr;}.sch-side{border-left:none;border-top:1px solid var(--gray-border);}.two,.three{grid-template-columns:1fr;}.gestor-g{grid-template-columns:repeat(2,1fr);}.sel{grid-template-columns:1fr;}}
-@media(max-width:640px){.header{padding:14px 18px;}.hero h1{font-size:31px;}.main{padding:28px 14px 48px;}.cb,.sch-main,.sch-side{padding:22px 18px;}.sch-hero{height:250px;}.sch-ht h3{font-size:26px;}.gal div{height:130px;}.calc{padding:22px 18px;}.calc-res{grid-template-columns:1fr;}.cuota{border-right:none;border-bottom:1px solid rgba(255,255,255,.16);padding:0 0 16px;}}
+@media(max-width:640px){.header{padding:14px 18px;}.hero h1{font-size:31px;}.main{padding:28px 14px 48px;}.cb,.sch-main,.sch-side{padding:22px 18px;}.sch-hero{aspect-ratio:4/3;}.sch-ht h3{font-size:26px;}.gal{grid-template-columns:1fr 1fr;}.gal div:first-child{grid-column:1/-1;aspect-ratio:16/9;}.calc{padding:22px 18px;}.calc-res{grid-template-columns:1fr;}.cuota{border-right:none;border-bottom:1px solid rgba(255,255,255,.16);padding:0 0 16px;}}
 </style>
 </head>
 <body>
@@ -190,17 +190,17 @@ a{color:inherit;}
   <div class="st"><h2>Los tres internados de un vistazo</h2></div>
   <div class="ov">
     <a class="oc rec" href="#lifeprep">
-      <div class="oc-img"><img src="https://lifeprep.us/wp-content/uploads/2026/12/lpi-grad.jpg" alt="Life Prep Academy" loading="lazy" onerror="this.style.display='none'"><div class="oc-badge">★ Recomendada</div><div class="oc-num">1</div></div>
+      <div class="oc-img"><img src="https://lifeprep.us/wp-content/uploads/2026/12/lpi-g17.jpg" alt="Alumnos de Life Prep Academy" loading="lazy" style="object-position:center 40%;" onerror="this.style.display='none'"><div class="oc-badge">★ Recomendada</div><div class="oc-num">1</div></div>
       <div class="oc-b"><div class="oc-n">Life Preparatory Academy</div><div class="oc-l">📍 Wichita, Kansas</div><div class="oc-k">Internado internacional en la mayor ciudad de Kansas. Ideario cristiano, equipo de baloncesto propio y el mejor precio de los tres.</div>
       <div class="oc-p"><small>Precio</small><b>22.500 €</b></div></div>
     </a>
     <a class="oc" href="#maurhill">
-      <div class="oc-img"><img src="https://ecs-cluster-bucket-wsos-prod-two.s3.us-west-2.amazonaws.com/uploads/sites/169/homeslide.jpg" alt="Maur Hill-Mount Academy" loading="lazy" onerror="this.style.display='none'"><div class="oc-num">2</div></div>
+      <div class="oc-img"><img src="https://ecs-cluster-bucket-wsos-prod-two.s3.us-west-2.amazonaws.com/uploads/sites/169/homeslide.jpg" alt="Vista aérea del campus de Maur Hill-Mount Academy" loading="lazy" style="object-position:center;" onerror="this.style.display='none'"><div class="oc-num">2</div></div>
       <div class="oc-b"><div class="oc-n">Maur Hill-Mount Academy</div><div class="oc-l">📍 Atchison, Kansas</div><div class="oc-k">Internado católico pequeño y muy estructurado, con más de un siglo de experiencia con alumnos internos y estudiantes de varios países.</div>
       <div class="oc-p"><small>Desde aprox.</small><b>46.500 €</b></div></div>
     </a>
     <a class="oc" href="#mci">
-      <div class="oc-img"><img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1744897742/maine/t93fyuz2cganjug3f34g/TuitionHero2.jpg" alt="Maine Central Institute" loading="lazy" onerror="this.style.display='none'"><div class="oc-num">3</div></div>
+      <div class="oc-img"><img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1746107410/maine/mg50wgrdi1fl2oz1wxlv/AdmissionsMain2.jpg" alt="Edificio principal de Maine Central Institute" loading="lazy" style="object-position:center 55%;" onerror="this.style.display='none'"><div class="oc-num">3</div></div>
       <div class="oc-b"><div class="oc-n">Maine Central Institute</div><div class="oc-l">📍 Pittsfield, Maine</div><div class="oc-k">Colegio sin ideario religioso, fundado en 1866, con la mayor tradición de baloncesto de los tres. Nueva Inglaterra en estado puro.</div>
       <div class="oc-p"><small>Desde aprox.</small><b>49.000 €</b></div></div>
     </a>
@@ -210,13 +210,14 @@ a{color:inherit;}
   <div class="st" id="lifeprep"><h2>Opción 1 · Recomendada</h2></div>
   <section class="sch">
     <div class="sch-hero">
-      <img src="https://lifeprep.us/wp-content/uploads/2026/12/lpi-fit.jpg" alt="Alumnos de Life Prep Academy" loading="lazy" onerror="this.style.display='none'">
+      <img src="https://lifeprep.us/wp-content/uploads/2026/12/lpi-fit.jpg" alt="Alumnos de Life Prep Academy celebrando la graduación" loading="lazy" style="object-position:center 0%;" onerror="this.style.display='none'">
       <div class="sch-flag">★ Opción recomendada</div>
       <div class="sch-ht"><div class="k">Internado internacional · Kansas</div><h3>Life Preparatory Academy</h3><div class="loc">📍 Área metropolitana de Wichita · unos 400.000 habitantes</div></div>
     </div>
     <div class="gal">
-      <div><img src="https://lifeprep.us/wp-content/uploads/2026/10/lp-L22.jpg" alt="Todo el colegio reunido en el gimnasio" loading="lazy" onerror="this.style.display='none'"></div>
-      <div><img src="https://lifeprep.us/wp-content/uploads/2026/12/lpi-g01.jpg" alt="Vida en la residencia" loading="lazy" onerror="this.style.display='none'"></div>
+      <div><img src="https://lifeprep.us/wp-content/uploads/2026/12/lpi-g07.jpg" alt="Sala común de la residencia" loading="lazy" style="object-position:center;" onerror="this.style.display='none'"></div>
+      <div><img src="https://lifeprep.us/wp-content/uploads/2026/12/lpi-g08.jpg" alt="Alumnos estudiando en la residencia" loading="lazy" style="object-position:center;" onerror="this.style.display='none'"></div>
+      <div><img src="https://lifeprep.us/wp-content/uploads/2026/12/lpi-g03.jpg" alt="Piscina cubierta del campus" loading="lazy" style="object-position:center;" onerror="this.style.display='none'"></div>
     </div>
     <div class="sch-grid">
       <div class="sch-main">
@@ -254,12 +255,13 @@ a{color:inherit;}
   <div class="st" id="maurhill"><h2>Opción 2</h2></div>
   <section class="sch">
     <div class="sch-hero">
-      <img src="https://ecs-cluster-bucket-wsos-prod-two.s3.us-west-2.amazonaws.com/uploads/sites/169/homeslide.jpg" alt="Vista aérea del campus de Maur Hill-Mount Academy" loading="lazy" onerror="this.style.display='none'">
+      <img src="https://ecs-cluster-bucket-wsos-prod-two.s3.us-west-2.amazonaws.com/uploads/sites/169/graphic-WinterSports-BoysBasketball-2026.jpg" alt="Equipo masculino de baloncesto de Maur Hill-Mount Academy" loading="lazy" style="object-position:center 85%;" onerror="this.style.display='none'">
       <div class="sch-ht"><div class="k">Internado católico · Kansas</div><h3>Maur Hill-Mount Academy</h3><div class="loc">📍 Atchison, junto al río Missouri · cerca de Kansas City</div></div>
     </div>
     <div class="gal">
-      <div><img src="https://ecs-cluster-bucket-wsos-prod-two.s3.us-west-2.amazonaws.com/uploads/sites/169/sidebar_graphic_boardingstudents.png" alt="Alumna en la residencia" loading="lazy" onerror="this.style.display='none'"></div>
-      <div><img src="https://ecs-cluster-bucket-wsos-prod-two.s3.us-west-2.amazonaws.com/uploads/sites/169/subnav_graphic_athletics.png" alt="Deporte en Maur Hill-Mount Academy" loading="lazy" onerror="this.style.display='none'"></div>
+      <div><img src="https://ecs-cluster-bucket-wsos-prod-two.s3.us-west-2.amazonaws.com/uploads/sites/169/homeslide.jpg" alt="Vista aérea del campus" loading="lazy" style="object-position:center;" onerror="this.style.display='none'"></div>
+      <div><img src="https://ecs-cluster-bucket-wsos-prod-two.s3.us-west-2.amazonaws.com/uploads/sites/169/sidebar_graphic_boardingstudents.png" alt="Alumna estudiando en su habitación de la residencia" loading="lazy" style="object-position:center 30%;" onerror="this.style.display='none'"></div>
+      <div><img src="https://ecs-cluster-bucket-wsos-prod-two.s3.us-west-2.amazonaws.com/uploads/sites/169/sidebar_graphic_visit.png" alt="Alumno en clase" loading="lazy" style="object-position:center 25%;" onerror="this.style.display='none'"></div>
     </div>
     <div class="sch-grid">
       <div class="sch-main">
@@ -296,12 +298,13 @@ a{color:inherit;}
   <div class="st" id="mci"><h2>Opción 3</h2></div>
   <section class="sch">
     <div class="sch-hero">
-      <img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1678381466/maine/osokjd604g8u07arjffl/AthleticHero.jpg" alt="Deporte en Maine Central Institute" loading="lazy" onerror="this.style.display='none'">
+      <img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1685538259/maine/zmdlprg5bfg8lyplxxlk/BoysBBallHero.jpg" alt="Partido del equipo masculino de baloncesto de Maine Central Institute" loading="lazy" style="object-position:center 40%;" onerror="this.style.display='none'">
       <div class="sch-ht"><div class="k">Colegio independiente · Maine</div><h3>Maine Central Institute</h3><div class="loc">📍 Pittsfield, Nueva Inglaterra · a unos 40 minutos de Bangor</div></div>
     </div>
     <div class="gal">
-      <div><img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1744897742/maine/t93fyuz2cganjug3f34g/TuitionHero2.jpg" alt="Campus de Maine Central Institute" loading="lazy" onerror="this.style.display='none'"></div>
-      <div><img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1747672900/maine/psoyrcplyoyp23hnpnim/ChampionshipBox.jpg" alt="Campeonatos de Maine Central Institute" loading="lazy" onerror="this.style.display='none'"></div>
+      <div><img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1680975941/maine/bpctph3uvi2auv3oasra/BoysBBall1.png" alt="Jugadores de baloncesto de Maine Central Institute" loading="lazy" style="object-position:center 30%;" onerror="this.style.display='none'"></div>
+      <div><img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1796328050/maine/lrxv2tputy3n0bfrlpzp/AdmissionsMain1.jpg" alt="Alumnos de Maine Central Institute" loading="lazy" style="object-position:center 35%;" onerror="this.style.display='none'"></div>
+      <div><img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1684331033/maine/vcdp27iddvgnwko4bfya/LivingatMCIBox2.jpg" alt="Alumnas cocinando en la residencia" loading="lazy" style="object-position:center 40%;" onerror="this.style.display='none'"></div>
     </div>
     <div class="sch-grid">
       <div class="sch-main">
