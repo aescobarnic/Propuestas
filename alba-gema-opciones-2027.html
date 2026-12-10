@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opciones 2.º Bachillerato · Alba · My Language Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&amp;family=Josefin+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#003366;--blue-dark:#001f40;--blue-mid:#0a4a8a;--blue-light:#dce8f5;
+  --red:#B12900;--red-dark:#8A1F00;--red-light:#fdf0ec;
+  --green:#4C9E0C;--green-dark:#3A7A09;--green-light:#eef8e3;
+  --irl:#169b62;--irl-dark:#0e6b43;--irl-light:#e7f6ee;
+  --usa:#b22234;--usa-dark:#7f1724;--usa-light:#fcecee;
+  --gray-bg:#f0f2f6;--gray-card:#f8f9fb;--gray-border:#dde1ea;
+  --text:#0d1b2a;--text-mid:#3d4f62;--text-light:#7a8a9b;--white:#fff;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Fira Sans',sans-serif;background:var(--gray-bg);color:var(--text);}
+img{display:block;max-width:100%;}
+a{color:var(--blue-mid);}
+
+.header{background:var(--white);padding:16px 48px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 0 var(--gray-border),0 4px 24px rgba(0,51,102,.07);position:relative;z-index:10;}
+.header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--irl),var(--blue) 50%,var(--usa));}
+.logo-img{height:38px;width:auto;display:block;}
+.header-right{text-align:right;}
+.header-label{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);}
+.header-year{font-family:'Josefin Sans',sans-serif;font-size:24px;font-weight:700;color:var(--blue);line-height:1;margin-top:2px;}
+
+.hero{background:linear-gradient(110deg,var(--blue-dark) 0%,var(--blue) 50%,var(--blue-mid) 100%);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.5px,transparent 1.5px);background-size:24px 24px;}
+.hero-inner{position:relative;z-index:2;padding:44px 48px 38px;max-width:1240px;}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 13px;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:14px;}
+.hero-name{font-family:'Josefin Sans',sans-serif;font-size:40px;font-weight:700;color:var(--white);line-height:1.08;margin-bottom:8px;letter-spacing:-.5px;}
+.hero-name span{color:#9fd3ff;font-size:28px;}
+.hero-subtitle{font-size:13.5px;color:rgba(255,255,255,.72);font-weight:300;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+.hero-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 12px;font-size:11.5px;color:var(--white);font-weight:500;}
+
+.price-banner{background:linear-gradient(120deg,var(--green-dark) 0%,var(--green) 70%);position:relative;overflow:hidden;}
+.price-banner::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 1.5px);background-size:26px 26px;}
+.price-inner{position:relative;z-index:2;max-width:1140px;margin:0 auto;padding:24px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.pb-kicker{font-family:'Josefin Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:6px;}
+.pb-title{font-family:'Josefin Sans',sans-serif;font-size:21px;font-weight:700;color:var(--white);line-height:1.2;}
+.price-right{text-align:right;}
+.pb-amount{font-family:'Josefin Sans',sans-serif;font-size:46px;font-weight:700;color:var(--white);line-height:.95;letter-spacing:-1px;}
+.pb-per{font-size:12px;color:rgba(255,255,255,.85);font-weight:500;margin-top:4px;}
+
+.main{max-width:1140px;margin:0 auto;padding:40px 24px 64px;}
+.section-title{display:flex;align-items:center;gap:12px;margin:0 0 22px;}
+.section-title h2{font-family:'Josefin Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);white-space:nowrap;}
+.section-title::after{content:'';flex:1;height:1px;background:var(--gray-border);}
+
+.card{background:var(--white);border-radius:16px;border:1.5px solid var(--gray-border);box-shadow:0 2px 16px rgba(0,51,102,.06);overflow:hidden;margin-bottom:26px;}
+.card-head{background:linear-gradient(135deg,var(--blue-dark),var(--blue));padding:20px 30px;}
+.card-head.irl{background:linear-gradient(135deg,var(--irl-dark),var(--irl));}
+.card-head.usa{background:linear-gradient(135deg,var(--usa-dark),var(--usa));}
+.card-head.green{background:linear-gradient(135deg,var(--green-dark),var(--green));}
+.card-head.dark{background:linear-gradient(135deg,#1a1a1a,#3a3a3c);}
+.card-head h3{font-family:'Josefin Sans',sans-serif;font-size:15px;font-weight:700;color:var(--white);letter-spacing:.6px;}
+.card-head p{font-size:11.5px;color:rgba(255,255,255,.7);margin-top:3px;}
+.card-head .opt-letter{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:1px 8px;margin-right:8px;font-size:12px;}
+.card-body{padding:26px 30px;}
+.card-body p{font-size:13.5px;color:var(--text-mid);line-height:1.75;margin-bottom:12px;}
+.card-body p:last-child{margin-bottom:0;}
+.card-body strong{color:var(--text);}
+.lead{font-size:14.5px !important;color:var(--text) !important;}
+.small{font-size:12px !important;color:var(--text-light) !important;}
+
+.tabla{border:1.5px solid var(--gray-border);border-radius:12px;overflow:hidden;}
+.tb-row{display:grid;grid-template-columns:210px 1fr;border-bottom:1px solid var(--gray-border);}
+.tb-row:last-child{border-bottom:none;}
+.tb-k{padding:11px 16px;font-size:12.5px;font-weight:600;color:var(--text);background:var(--gray-card);}
+.tb-v{padding:11px 16px;font-size:12.5px;color:var(--text-mid);}
+
+.col-title{font-family:'Josefin Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue);margin-bottom:13px;padding-bottom:8px;border-bottom:2px solid var(--blue-light);}
+.objetivos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;}
+.obj{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--text-mid);line-height:1.55;background:var(--gray-card);border:1.5px solid var(--gray-border);border-radius:10px;padding:12px 14px;}
+.obj::before{content:'◆';color:var(--blue-mid);font-size:10px;margin-top:3px;}
+
+/* RESUMEN OPCIONES */
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.opt{border:1.5px solid var(--gray-border);border-radius:14px;background:var(--white);padding:18px 18px 16px;display:flex;flex-direction:column;position:relative;}
+.opt.rec{border:2px solid var(--green);box-shadow:0 6px 22px rgba(76,158,12,.16);}
+.opt-flag{position:absolute;top:-11px;left:16px;background:var(--green);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;border-radius:20px;padding:3px 11px;}
+.opt-country{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.opt-country.irl{color:var(--irl-dark);} .opt-country.usa{color:var(--usa-dark);}
+.opt-t{font-family:'Josefin Sans',sans-serif;font-size:16px;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:10px;}
+.opt-price{font-family:'Josefin Sans',sans-serif;font-size:26px;font-weight:700;color:var(--blue);line-height:1;}
+.opt-price small{display:block;font-family:'Fira Sans',sans-serif;font-size:11px;font-weight:500;color:var(--text-light);margin-top:4px;}
+.opt ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:6px;}
+.opt li{font-size:12px;color:var(--text-mid);line-height:1.45;display:flex;gap:7px;}
+.opt li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;}
+
+/* COLEGIOS */
+.schools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.schools.two-col{grid-template-columns:repeat(2,1fr);}
+.school{border:1.5px solid var(--gray-border);border-radius:12px;background:var(--gray-card);padding:16px 17px;display:flex;flex-direction:column;}
+.school-n{font-family:'Josefin Sans',sans-serif;font-size:15px;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:4px;}
+.school-l{font-size:11.5px;font-weight:600;color:var(--blue-mid);margin-bottom:8px;}
+.school-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px;}
+.tag{font-size:10.5px;font-weight:600;border-radius:20px;padding:2px 9px;background:var(--blue-light);color:var(--blue);}
+.tag.g{background:var(--green-light);color:var(--green-dark);}
+.tag.r{background:var(--red-light);color:var(--red-dark);}
+.school-d{font-size:12px;color:var(--text-mid);line-height:1.6;flex:1;}
+.school-p{margin-top:10px;padding-top:9px;border-top:1px dashed var(--gray-border);font-family:'Josefin Sans',sans-serif;font-size:15px;font-weight:700;color:var(--blue);}
+.school-p small{font-family:'Fira Sans',sans-serif;font-size:10.5px;font-weight:500;color:var(--text-light);}
+.school a{font-size:11.5px;font-weight:600;margin-top:8px;}
+
+.tier{border:1.5px solid var(--gray-border);border-radius:14px;padding:20px 22px;margin-bottom:16px;}
+.tier-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.tier-t{font-family:'Josefin Sans',sans-serif;font-size:15px;font-weight:700;color:var(--usa-dark);}
+.tier-p{font-family:'Josefin Sans',sans-serif;font-size:17px;font-weight:700;color:var(--blue);}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+.inc-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.inc-list li{font-size:12.5px;color:var(--text-mid);display:flex;align-items:flex-start;gap:8px;line-height:1.55;}
+.inc-list li::before{content:'✓';color:var(--green);font-weight:700;font-size:11px;flex-shrink:0;margin-top:1px;}
+.inc-list.no li::before{content:'✗';color:var(--red);}
+
+.note{margin-top:16px;background:var(--blue-light);border:1.5px solid rgba(0,51,102,.18);border-left:4px solid var(--blue);border-radius:10px;padding:12px 15px;font-size:12.5px;line-height:1.65;color:var(--blue);}
+.note.g{background:var(--green-light);border-color:rgba(76,158,12,.3);border-left-color:var(--green);color:var(--green-dark);}
+
+.cmp{width:100%;border-collapse:collapse;font-size:12.5px;}
+.cmp th{background:var(--blue);color:#fff;font-weight:600;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;padding:10px 12px;text-align:left;}
+.cmp td{padding:10px 12px;border-bottom:1px solid var(--gray-border);color:var(--text-mid);vertical-align:top;}
+.cmp td:first-child{font-weight:600;color:var(--text);background:var(--gray-card);}
+.cmp-wrap{border:1.5px solid var(--gray-border);border-radius:12px;overflow:auto;}
+
+.pasos{display:grid;gap:10px;}
+.paso{display:flex;gap:12px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:var(--text-mid);}
+.paso-n{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.cta-wrap{text-align:center;margin-top:22px;}
+.cta{display:inline-block;background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;text-decoration:none;font-family:'Josefin Sans',sans-serif;font-size:14px;font-weight:700;letter-spacing:.5px;padding:14px 32px;border-radius:30px;box-shadow:0 4px 18px rgba(76,158,12,.28);}
+.date-box{display:flex;align-items:center;gap:18px;background:var(--green-light);border:1.5px solid rgba(76,158,12,.3);border-radius:12px;padding:16px 20px;margin-bottom:20px;}
+.date-big{font-family:'Josefin Sans',sans-serif;font-size:30px;font-weight:700;color:var(--green-dark);line-height:1;text-align:center;}
+.date-big small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;}
+
+.footer{text-align:center;padding:26px 24px 40px;font-size:11.5px;color:var(--text-light);line-height:1.7;}
+.footer strong{color:var(--blue);}
+
+@media(max-width:960px){.opts{grid-template-columns:repeat(2,1fr);}.schools{grid-template-columns:1fr 1fr;}}
+@media(max-width:720px){
+  .header{padding:14px 18px;}.hero-inner{padding:28px 20px 24px;}.hero-name{font-size:30px;}.hero-name span{font-size:21px;}
+  .main{padding:28px 16px 48px;}.card-body{padding:22px 20px;}.card-head{padding:18px 20px;}
+  .price-right{text-align:left;}.pb-amount{font-size:38px;}
+  .opts,.schools,.schools.two-col,.two{grid-template-columns:1fr;}
+  .tb-row{grid-template-columns:1fr;}
+  .section-title h2{white-space:normal;}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <img class="logo-img" src="https://aescobarnic.github.io/Propuestas/img/mlq-logo.png" alt="My Language Quest">
+  <div class="header-right">
+    <div class="header-label">Año escolar en el extranjero</div>
+    <div class="header-year">2027/28</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Propuesta de opciones</div>
+    <div class="hero-name">Alba<br><span>2.º de Bachillerato fuera de España</span></div>
+    <div class="hero-subtitle">Curso 2027/28 · Irlanda y Estados Unidos · Internado o familia anfitriona</div>
+    <div class="hero-pills">
+      <div class="hero-pill">🎓 2.º Bachillerato → 6th Year / Grade 12</div>
+      <div class="hero-pill">🎂 17 años durante el curso</div>
+      <div class="hero-pill">🇺🇸 Ahora en Texas con J1</div>
+      <div class="hero-pill">📚 Humanidades · curiosidad por la medicina</div>
+      <div class="hero-pill">🐴 Animales y vida al aire libre</div>
+      <div class="hero-pill">🌊 Entornos de costa</div>
+    </div>
+  </div>
+</section>
+
+<section class="price-banner">
+  <div class="price-inner">
+    <div>
+      <div class="pb-kicker">Cuatro caminos para el último curso</div>
+      <div class="pb-title">Irlanda o Estados Unidos, en familia o en internado,<br>con la homologación del curso incluida</div>
+    </div>
+    <div class="price-right"><div class="pb-amount">desde 17.450 €</div><div class="pb-per">Irlanda con 2 vuelos · internado en EE. UU. desde 22.500 €</div></div>
+  </div>
+</section>
+
+<main class="main">
+
+  <!-- PUNTO DE PARTIDA -->
+  <div class="section-title"><h2>Punto de partida</h2></div>
+  <div class="card">
+    <div class="card-head"><h3>🎯 Lo que hemos hablado sobre Alba</h3><p>Resumen de la llamada con Gema · diciembre de 2026</p></div>
+    <div class="card-body">
+      <p class="lead" style="margin-bottom:18px;">Alba está haciendo 1.º de Bachillerato en un colegio público de Texas con un programa J1 y quiere terminar el Bachillerato fuera. Lo que ha descubierto este año (más oferta de asignaturas, más autonomía, otra forma de vivir) es justo lo que queremos ampliar en su último curso.</p>
+      <p>Todavía no tiene decidido qué estudiará después. En España iba por Humanidades, y en Estados Unidos le ha surgido el interés por la medicina. Le gustan mucho los animales (ahora convive con caballos y cabras), la naturaleza y los sitios de costa, sin que eso tenga que ser su carrera. Su colegio actual se le queda corto en asignaturas y el pueblo, sin transporte, le limita los movimientos. Por eso os interesa un entorno con más vida y, sobre todo, un curso que mantenga abiertas todas las salidas universitarias.</p>
+      <div class="tabla" style="margin:20px 0 22px;">
+        <div class="tb-row"><div class="tb-k">Curso actual</div><div class="tb-v">1.º de Bachillerato en Texas (J1, colegio público)</div></div>
+        <div class="tb-row"><div class="tb-k">Curso a realizar</div><div class="tb-v">2.º de Bachillerato · 6th Year en Irlanda · Grade 12 en Estados Unidos</div></div>
+        <div class="tb-row"><div class="tb-k">Edad durante el programa</div><div class="tb-v">17 años</div></div>
+        <div class="tb-row"><div class="tb-k">Orientación académica</div><div class="tb-v">Humanidades, con interés reciente por ciencias de la salud</div></div>
+        <div class="tb-row"><div class="tb-k">Intereses</div><div class="tb-v">Animales, caballos, naturaleza, playa y actividades al aire libre</div></div>
+        <div class="tb-row"><div class="tb-k">Alojamiento</div><div class="tb-v">Abiertos a las dos opciones: internado (más independencia) o familia anfitriona</div></div>
+        <div class="tb-row"><div class="tb-k">Inglés</div><div class="tb-v">Un año de inmersión en Texas; objetivo de certificar un C1</div></div>
+        <div class="tb-row"><div class="tb-k">Referencia de presupuesto</div><div class="tb-v">En Europa, hasta unos 35.000 €; en Estados Unidos, por definir</div></div>
+      </div>
+      <div class="col-title">Lo que buscamos en el destino</div>
+      <div class="objetivos">
+        <div class="obj">Terminar 2.º de Bachillerato con la homologación en España asegurada</div>
+        <div class="obj">Una oferta de asignaturas amplia, que le deje elegir según lo que decida estudiar</div>
+        <div class="obj">Profesores cercanos y apoyo académico cuando lo necesite</div>
+        <div class="obj">Más autonomía y facilidad para moverse que en su pueblo actual</div>
+        <div class="obj">Naturaleza, animales o mar cerca, para que se sienta en su sitio</div>
+        <div class="obj">Llegar al final del curso con un nivel de inglés certificable (C1)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IB -->
+  <div class="card">
+    <div class="card-head dark"><h3>💡 ¿Y el Bachillerato Internacional (IB)?</h3><p>Lo comentamos en la llamada, y lo dejamos por escrito</p></div>
+    <div class="card-body">
+      <p>El IB no significa «hacer el bachillerato en el extranjero»: es un plan de estudios propio, de dos años, que se imparte en colegios de todo el mundo (también en España) y está reconocido casi en cualquier país. Como su currículo es distinto al del Bachillerato español y al de un High School estadounidense, el 1.º de Bachillerato que Alba está cursando en Texas no le permite entrar directamente al segundo año del IB.</p>
+      <p>Para hacerlo tendría que empezar el IB desde el primer curso, lo que supondría repetir un año. Por eso las opciones de esta propuesta se centran en que Alba haga su 2.º de Bachillerato fuera y lo homologue en España, sin perder ningún curso.</p>
+    </div>
+  </div>
+
+  <!-- RESUMEN -->
+  <div class="section-title"><h2>Las opciones de un vistazo</h2></div>
+  <div class="opts" style="margin-bottom:16px;">
+    <div class="opt">
+      <div class="opt-country irl">🇮🇪 Opción A · Irlanda</div>
+      <div class="opt-t">Colegio a elegir con familia anfitriona</div>
+      <div class="opt-price">17.450 €<small>año completo · 2 vuelos incluidos</small></div>
+      <ul><li>Eliges el colegio entre una amplia red</li><li>Convalidación incluida</li><li>A dos horas de casa</li></ul>
+    </div>
+    <div class="opt rec">
+      <div class="opt-flag">★ Recomendada</div>
+      <div class="opt-country irl">🇮🇪 Opción B · Irlanda</div>
+      <div class="opt-t">Internado</div>
+      <div class="opt-price">desde 29.190 €<small>año completo · vuelos no incluidos</small></div>
+      <ul><li>Independencia con supervisión</li><li>Opciones junto a la costa</li><li>Dentro del presupuesto en Europa</li></ul>
+    </div>
+    <div class="opt">
+      <div class="opt-country usa">🇺🇸 Opción C · EE. UU.</div>
+      <div class="opt-t">Internado privado con visado F1</div>
+      <div class="opt-price">desde 22.500 €<small>año completo · vuelos no incluidos</small></div>
+      <ul><li>Continúa su experiencia americana</li><li>Cambio de visado gestionado por MLQ</li><li>Tres niveles de colegio</li></ul>
+    </div>
+    <div class="opt">
+      <div class="opt-country usa">🇺🇸 Opción D · EE. UU.</div>
+      <div class="opt-t">Colegio con familia anfitriona (F1)</div>
+      <div class="opt-price">desde 25.000 €<small>aprox. · año completo</small></div>
+      <ul><li>Vida en familia, como ahora</li><li>Colegio conocido de antemano</li><li>Más asignaturas que en J1</li></ul>
+    </div>
+  </div>
+  <p class="small" style="margin:0 0 30px;font-size:11.5px;color:var(--text-light);line-height:1.6;">¿Por qué marcamos la opción B? Reúne lo que más pesa en vuestro caso: internado (la independencia que buscáis para Alba), un entorno de costa y naturaleza, cercanía a España para las visitas y un precio dentro de la referencia que nos disteis para Europa. Si Alba prefiere seguir en Estados Unidos, el internado de la opción C es la entrada más asequible.</p>
+
+  <!-- OPCIÓN A -->
+  <div class="section-title"><h2>Opción A · Irlanda con familia anfitriona</h2></div>
+  <div class="card">
+    <div class="card-head irl"><h3><span class="opt-letter">A</span>Programa Choice · 6th Year en Irlanda</h3><p>17.450 € año completo con 2 vuelos · Colegio elegido por la familia · Familia anfitriona con pensión completa</p></div>
+    <div class="card-body">
+      <p>Alba cursaría 6th Year, el último curso de secundaria irlandesa y equivalente a 2.º de Bachillerato, en un colegio que elegís vosotros, viviendo con una familia anfitriona en habitación individual. Irlanda tiene un sistema educativo exigente, grupos manejables y un trato cercano del profesorado, y está a dos horas de vuelo de España.</p>
+      <p>Algunos ejemplos de colegios que encajan con lo que le gusta a Alba:</p>
+      <div class="schools" style="margin:16px 0 4px;">
+        <div class="school">
+          <div class="school-n">Coláiste Chathail Naofa</div>
+          <div class="school-l">📍 Dungarvan, condado de Waterford</div>
+          <div class="school-tags"><span class="tag">Mixto</span><span class="tag g">Vela</span><span class="tag g">Equitación</span><span class="tag">Costa</span></div>
+          <div class="school-d">Colegio de ambiente cercano y muy centrado en el bienestar del alumno, en una localidad costera del sureste. Entre sus actividades hay vela, equitación, natación, tenis y teatro.</div>
+          <a href="https://www.dungarvancollege.ie/" target="_blank" rel="noopener">Web del colegio →</a>
+        </div>
+        <div class="school">
+          <div class="school-n">Pobalscoil Neasain</div>
+          <div class="school-l">📍 Baldoyle, Dublín</div>
+          <div class="school-tags"><span class="tag">Mixto</span><span class="tag">Costa</span><span class="tag r">Ciudad</span></div>
+          <div class="school-d">Barrio costero y tranquilo al norte de Dublín, con el mar y los parques al lado y buena conexión con el centro. Una forma de tener ambiente de playa y, a la vez, toda la oferta de la capital.</div>
+          <a href="https://www.psn.ie/" target="_blank" rel="noopener">Web del colegio →</a>
+        </div>
+        <div class="school">
+          <div class="school-n">Our Lady of Mercy Secondary School</div>
+          <div class="school-l">📍 Waterford ciudad</div>
+          <div class="school-tags"><span class="tag">Chicas</span><span class="tag g">Equitación</span><span class="tag">Ciudad</span></div>
+          <div class="school-d">Colegio de referencia para chicas en Waterford, con buen nivel académico y mucha vida extraescolar: equitación, natación, baloncesto, música y debate.</div>
+          <a href="https://www.mercywaterford.com/" target="_blank" rel="noopener">Web del colegio →</a>
+        </div>
+      </div>
+      <div class="two" style="margin-top:22px;">
+        <div>
+          <div class="col-title">Incluye, entre otros</div>
+          <ul class="inc-list">
+            <li>Matrícula en el colegio elegido y 2 vuelos</li>
+            <li>Familia anfitriona, habitación individual, pensión completa</li>
+            <li>Uniforme, libros de asignaturas obligatorias</li>
+            <li>Seguro médico privado y de responsabilidad civil</li>
+            <li>Coordinador local 24 h y gestor estudiantil de MLQ</li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-title">Y además</div>
+          <ul class="inc-list">
+            <li>Recibimiento y traslados al aeropuerto</li>
+            <li>Preparación Cambridge durante el curso</li>
+            <li>Acompañamiento psicológico y atención 24 h desde España</li>
+            <li>Convalidación de 2.º de Bachillerato, con traducciones juradas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPCIÓN B -->
+  <div class="section-title"><h2>Opción B · Irlanda en internado</h2></div>
+  <div class="card" style="border:2px solid var(--green);">
+    <div class="card-head irl"><h3><span class="opt-letter">B</span>Internado en Irlanda · ★ Opción recomendada</h3><p>Desde 29.190 € año completo · Colegio, residencia, uniforme y tutela legal incluidos</p></div>
+    <div class="card-body">
+      <p>Es la opción que mejor combina lo que buscáis: Alba vive en el colegio, con horarios de estudio, supervisión y compañeros de muchos países, y a la vez gana independencia y vida social sin depender de que alguien la lleve. Los internados irlandeses limitan el número de alumnos hispanohablantes, así que la inmersión es real. Tienen plazas limitadas y dan prioridad a los cursos completos, por lo que conviene decidir pronto.</p>
+      <div class="schools" style="margin:16px 0 4px;">
+        <div class="school">
+          <div class="school-n">Sligo Grammar School</div>
+          <div class="school-l">📍 Sligo, costa atlántica</div>
+          <div class="school-tags"><span class="tag">Mixto</span><span class="tag g">Vela</span><span class="tag">Costa</span></div>
+          <div class="school-d">Internado de ambiente familiar y fuerte orientación académica en una ciudad junto al Atlántico. Vela, natación, hockey, teatro, debate y Modelo de Naciones Unidas, un buen encaje para un perfil de Humanidades.</div>
+          <div class="school-p">29.190 € <small>año completo</small></div>
+          <a href="https://www.sligogrammarschool.org/" target="_blank" rel="noopener">Web del colegio →</a>
+        </div>
+        <div class="school">
+          <div class="school-n">Bandon Grammar School</div>
+          <div class="school-l">📍 Bandon, condado de Cork</div>
+          <div class="school-tags"><span class="tag">Mixto</span><span class="tag g">Navegación</span><span class="tag">Sur de Irlanda</span></div>
+          <div class="school-d">Colegio privado con internado en el sur del país, conocido por su ambiente abierto e internacional. Ofrece navegación, danza, teatro, artes y una gran variedad de deportes.</div>
+          <div class="school-p">29.200 € <small>año completo</small></div>
+          <a href="https://www.bandongrammar.ie/" target="_blank" rel="noopener">Web del colegio →</a>
+        </div>
+        <div class="school">
+          <div class="school-n">Villiers School</div>
+          <div class="school-l">📍 Limerick ciudad</div>
+          <div class="school-tags"><span class="tag">Mixto</span><span class="tag g">Hípica</span><span class="tag r">Ciudad universitaria</span></div>
+          <div class="school-d">Internado de prestigio y enfoque académico riguroso, en la tercera ciudad de Irlanda. Hípica, música, astronomía y deportes. Una buena opción si se valora tener la ciudad a mano.</div>
+          <div class="school-p">35.000 € <small>año completo</small></div>
+          <a href="https://www.villiers-school.com/" target="_blank" rel="noopener">Web del colegio →</a>
+        </div>
+      </div>
+      <div class="two" style="margin-top:22px;">
+        <div>
+          <div class="col-title">Incluye, entre otros</div>
+          <ul class="inc-list">
+            <li>Tasas escolares y de internado</li>
+            <li>Uniforme completo (salvo calzado) y libros de texto</li>
+            <li>Ropa de cama y etiquetado de prendas</li>
+            <li>Tutela legal en Irlanda (guardianship), obligatoria en internados</li>
+            <li>Seguro médico y de responsabilidad civil premium</li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-title">Y además</div>
+          <ul class="inc-list">
+            <li>Traslados: inicio, Navidad (ida y vuelta) y fin de curso</li>
+            <li>4 excursiones (2 por semestre)</li>
+            <li>Clases Cambridge semanales y masterclass de cultura irlandesa</li>
+            <li>Apoyo 24/7, reuniones con el colegio e informes periódicos</li>
+            <li>Convalidación de 2.º de Bachillerato</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small" style="margin-top:16px;">No incluye los vuelos (os ayudamos a buscarlos) ni el alojamiento en familia durante los fines de semana libres y las vacaciones en que cierra el internado (mitad de trimestre, Navidad y Semana Santa, según el colegio). Precios orientativos, pendientes de la confirmación de tarifas y plazas para 2027/28.</p>
+    </div>
+  </div>
+
+  <!-- OPCIÓN C -->
+  <div class="section-title"><h2>Opción C · Internado en Estados Unidos</h2></div>
+  <div class="card">
+    <div class="card-head usa"><h3><span class="opt-letter">C</span>Internado privado · Grade 12 con visado F1</h3><p>Desde 22.500 € · Tres niveles de colegio según presupuesto</p></div>
+    <div class="card-body">
+      <p>Si Alba quiere seguir en Estados Unidos, pasaría al Grade 12 con las notas de su 1.º de Bachillerato. Para estudiar en un colegio privado necesita un visado de estudiante F1 en lugar del J1 actual: nos encargamos nosotros de todo el cambio. En un internado, además, el colegio está garantizado de antemano, a diferencia del J1, y la oferta de asignaturas suele ser mucho más amplia.</p>
+      <p>Os presentamos tres niveles para que veáis qué ofrece cada franja de inversión:</p>
+
+      <div class="tier" style="border:2px solid var(--usa);background:var(--usa-light);margin-top:16px;">
+        <div class="tier-h"><div class="tier-t">Nivel de entrada</div><div class="tier-p">22.500 € <span style="font-size:11px;color:var(--text-light);font-family:'Fira Sans',sans-serif;font-weight:500;">vuelos no incluidos</span></div></div>
+        <div class="schools two-col" style="grid-template-columns:1fr;">
+          <div class="school" style="background:#fff;">
+            <div class="school-n">Life Preparatory Academy</div>
+            <div class="school-l">📍 Wichita, Kansas</div>
+            <div class="school-tags"><span class="tag">Mixto</span><span class="tag">Internado</span><span class="tag r">Ciudad mediana</span><span class="tag g">Preparación universitaria</span></div>
+            <div class="school-d">Colegio privado con residencia estudiantil y pensión completa en el área de Wichita, la ciudad más grande de Kansas (unos 400.000 habitantes): una ciudad con universidad, centros comerciales, parques y vida cultural, comparable en tamaño a una capital de provincia española. Combina formación académica, vida residencial con normas y supervisión, y orientación hacia la universidad. Es un colegio de ideario cristiano que recibe estudiantes de muchas procedencias.<br><br><strong>El precio incluye</strong> matrícula y curso completo, internado con pensión completa, seguro médico, gestión del visado F1, preparación Cambridge online, gestor estudiantil de MLQ y homologación de 2.º de Bachillerato.</div>
+            <a href="https://www.lifeprep.us/" target="_blank" rel="noopener">Web del colegio →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier">
+        <div class="tier-h"><div class="tier-t">Nivel intermedio · internados en la costa de Maine</div><div class="tier-p">aprox. 45.000 a 55.000 €</div></div>
+        <div class="schools two-col">
+          <div class="school">
+            <div class="school-n">Washington Academy</div>
+            <div class="school-l">📍 East Machias, Maine</div>
+            <div class="school-tags"><span class="tag">Mixto</span><span class="tag">Costa</span><span class="tag g">Naturaleza</span></div>
+            <div class="school-d">Uno de los colegios más antiguos del país (1792), en la costa norte de Maine. Destaca por usar la naturaleza como aula, con clases pequeñas y alrededor de un 20 % de alumnos internacionales.</div>
+            <a href="https://www.washingtonacademy.org/" target="_blank" rel="noopener">Web del colegio →</a>
+          </div>
+          <div class="school">
+            <div class="school-n">Lincoln Academy</div>
+            <div class="school-l">📍 Newcastle, Maine</div>
+            <div class="school-tags"><span class="tag">Mixto</span><span class="tag">Pueblo costero</span><span class="tag g">160+ asignaturas</span></div>
+            <div class="school-d">High School americano de verdad en un pueblo costero, con más de 160 asignaturas y una veintena de cursos AP. Los internos viven en una residencia pequeña y estudian con un alumnado local grande, ideal para integrarse.</div>
+            <a href="https://lincolnacademy.org/" target="_blank" rel="noopener">Web del colegio →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier">
+        <div class="tier-h"><div class="tier-t">Nivel alto · instalaciones y programas singulares</div><div class="tier-p">desde aprox. 60.000 €</div></div>
+        <div class="schools two-col">
+          <div class="school">
+            <div class="school-n">Admiral Farragut Academy</div>
+            <div class="school-l">📍 St. Petersburg, Florida</div>
+            <div class="school-tags"><span class="tag">Mixto</span><span class="tag">Frente al mar</span><span class="tag g">Vela · kayak · buceo</span></div>
+            <div class="school-d">Campus junto a la bahía, con embarcadero propio para vela, paddle surf y kayak, y salidas a las playas de Florida los fines de semana. Su programa de internado tiene un componente naval, con uniforme y disciplina.</div>
+            <a href="https://farragut.org/" target="_blank" rel="noopener">Web del colegio →</a>
+          </div>
+          <div class="school">
+            <div class="school-n">Grier School</div>
+            <div class="school-l">📍 Birmingham, Pensilvania</div>
+            <div class="school-tags"><span class="tag">Chicas</span><span class="tag g">Hípica de primer nivel</span><span class="tag">Entorno rural</span></div>
+            <div class="school-d">Internado femenino con uno de los programas de hípica escolar más reconocidos de Estados Unidos: más de 40 caballos y pistas cubiertas y exteriores. Se puede montar desde nivel de iniciación hasta competición.</div>
+            <a href="https://www.grier.org/" target="_blank" rel="noopener">Web del colegio →</a>
+          </div>
+        </div>
+      </div>
+      <p class="small">Los rangos de los niveles intermedio y alto son orientativos. En la propuesta detallada os daremos un precio cerrado por colegio, que puede variar cuando los centros publiquen sus tarifas oficiales para 2027/28. La admisión depende de la plaza disponible y de la valoración del expediente por parte de cada colegio.</p>
+    </div>
+  </div>
+
+  <!-- OPCIÓN D -->
+  <div class="section-title"><h2>Opción D · Estados Unidos con familia anfitriona</h2></div>
+  <div class="card">
+    <div class="card-head usa"><h3><span class="opt-letter">D</span>Colegio elegido con familia anfitriona · visado F1</h3><p>Desde aprox. 25.000 € · Colegio conocido antes de salir</p></div>
+    <div class="card-body">
+      <p>Es lo más parecido a lo que Alba vive ahora, con una diferencia importante: con el visado F1 sabemos el colegio desde el principio y elegimos uno con una oferta académica completa. Alba vive con una familia anfitriona y estudia en un High School con todo el ambiente americano. Dos ejemplos en Michigan, en zonas residenciales de lagos a menos de una hora de Detroit:</p>
+      <div class="schools two-col" style="margin:16px 0 4px;">
+        <div class="school">
+          <div class="school-n">Clarkston High School</div>
+          <div class="school-l">📍 Clarkston, Michigan</div>
+          <div class="school-tags"><span class="tag">Mixto</span><span class="tag g">Equipo de hípica</span><span class="tag">AP e IB</span></div>
+          <div class="school-d">Colegio público de un distrito escolar premiado, con un enfoque muy completo: académico, deportivo y artístico. Tiene equipo de hípica (Equestrian) y clubes de escritura creativa, debate y astronomía, un buen encaje para los intereses de Alba.</div>
+        </div>
+        <div class="school">
+          <div class="school-n">Lake Orion High School</div>
+          <div class="school-l">📍 Lake Orion, Michigan</div>
+          <div class="school-tags"><span class="tag">Mixto</span><span class="tag">Comunidad de lagos</span><span class="tag g">AP y Honors</span></div>
+          <div class="school-d">Uno de los High Schools más conocidos de Michigan, con más de 2.000 alumnos, cursos AP, emisora de televisión propia y muchísimos clubes. Ofrece la posibilidad de graduarse en un año, tras revisar el expediente.</div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:14px;">La familia anfitriona se asigna según el perfil de Alba; sus preferencias se tienen en cuenta, aunque no se pueden garantizar. El precio exacto depende del colegio y se confirma en la propuesta detallada.</p>
+    </div>
+  </div>
+
+  <!-- COMPARATIVA -->
+  <div class="section-title"><h2>Comparativa rápida</h2></div>
+  <div class="card">
+    <div class="card-body">
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <tr><th></th><th>A · Irlanda familia</th><th>B · Irlanda internado</th><th>C · EE. UU. internado</th><th>D · EE. UU. familia</th></tr>
+          <tr><td>Precio orientativo</td><td>17.450 € con 2 vuelos</td><td>29.190 a 35.000 €</td><td>desde 22.500 €</td><td>desde 25.000 €</td></tr>
+          <tr><td>Vuelos</td><td>2 incluidos</td><td>No incluidos</td><td>No incluidos</td><td>Por confirmar</td></tr>
+          <tr><td>Independencia</td><td>Media</td><td>Alta, con supervisión</td><td>Alta, con supervisión</td><td>Media</td></tr>
+          <tr><td>Distancia a España</td><td>2 h de vuelo</td><td>2 h de vuelo</td><td>Vuelo transatlántico</td><td>Vuelo transatlántico</td></tr>
+          <tr><td>Visado</td><td>No necesita</td><td>No necesita</td><td>F1 (lo gestionamos)</td><td>F1 (lo gestionamos)</td></tr>
+          <tr><td>Homologación en España</td><td>Incluida</td><td>Incluida</td><td>Incluida</td><td>Incluida</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMÚN -->
+  <div class="section-title"><h2>En todas las opciones</h2></div>
+  <div class="card">
+    <div class="card-head green"><h3>📜 Homologación, universidad y seguro</h3><p>Lo que no cambia elijáis lo que elijáis</p></div>
+    <div class="card-body">
+      <div class="two">
+        <div>
+          <div class="col-title">Homologación de 2.º de Bachillerato</div>
+          <p>Nos encargamos de todo: asesoramos en la elección de asignaturas desde el principio, abrimos el expediente a mitad de curso con las primeras notas y tramitamos la homologación al terminar. Alba vuelve con su Bachillerato reconocido en España.</p>
+          <div class="col-title" style="margin-top:20px;">Acceso a la universidad</div>
+          <p>Para entrar en una universidad pública española, Alba tendrá que presentarse a las Pruebas de Competencias Específicas (PCE), el equivalente a la selectividad para quienes estudian fuera. Qué asignaturas le pedirán depende de la carrera y de la comunidad de la universidad. Las universidades privadas, por regla general, no las exigen. Os orientamos durante el curso sobre qué pruebas le convienen; la preparación, las tasas y los desplazamientos a la sede de examen van aparte.</p>
+        </div>
+        <div>
+          <div class="col-title">Acompañamiento durante el curso</div>
+          <ul class="inc-list">
+            <li>Gestor estudiantil de MLQ con seguimiento personalizado</li>
+            <li>Información mensual a la familia y notas oficiales cada trimestre</li>
+            <li>Asesoría en cambios de asignaturas y tutorías</li>
+            <li>Atención de emergencias 24 h</li>
+            <li>Preparación Cambridge para certificar su nivel de inglés</li>
+            <li>Orientación universitaria, en España o en el extranjero</li>
+          </ul>
+          <div class="col-title" style="margin-top:20px;">Seguro</div>
+          <p>Todas las opciones incluyen seguro médico. Sabemos que Alba es muy activa y se apunta a todo, así que si queréis una cobertura más amplia para actividades como la hípica o los deportes de aventura, la estudiamos y os la presupuestamos aparte.</p>
+        </div>
+      </div>
+      <div class="note g">💳 <strong>Financiación con Banco Sabadell hasta 36 meses</strong>, sin comisión de apertura y sin penalización por cancelación anticipada. Os detallaremos las cuotas en la propuesta del programa que elijáis.</div>
+    </div>
+  </div>
+
+  <!-- PRÓXIMOS PASOS -->
+  <div class="section-title"><h2>Próximos pasos</h2></div>
+  <div class="card">
+    <div class="card-head"><h3>🚀 Cómo seguimos</h3></div>
+    <div class="card-body">
+      <div class="date-box">
+        <div class="date-big">11<small>enero</small></div>
+        <div style="font-size:13px;color:var(--text-mid);line-height:1.6;"><strong>Lunes 11 de enero de 2027 · llamada con Armando.</strong> Para entonces tendréis las notas del primer trimestre y habréis podido hablarlo con calma con Alba.</div>
+      </div>
+      <div class="pasos">
+        <div class="paso"><div class="paso-n">1</div><div><strong>Revisar la propuesta con Alba.</strong> Que vea los colegios, las ciudades y lo que le aporta cada opción.</div></div>
+        <div class="paso"><div class="paso-n">2</div><div><strong>Decidir tres cosas:</strong> Irlanda o Estados Unidos, internado o familia, y el presupuesto máximo con el que os sentís cómodos.</div></div>
+        <div class="paso"><div class="paso-n">3</div><div><strong>Llamada del 11 de enero.</strong> Con esas respuestas, os preparamos una propuesta detallada con colegios concretos, plazas disponibles y precio cerrado.</div></div>
+        <div class="paso"><div class="paso-n">4</div><div><strong>Reserva de plaza.</strong> Sobre todo en los internados, las plazas para cursos completos se cubren pronto.</div></div>
+      </div>
+      <div class="cta-wrap">
+        <a class="cta" href="https://wa.me/34659666387?text=Hola%20Armando%2C%20hemos%20revisado%20la%20propuesta%20de%20opciones%20para%20Alba%20y%20queremos%20comentarla." target="_blank" rel="noopener">Escribir a Armando por WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>My Language Quest</strong><br>
+    Av. de Fraga, 18 · 22200 Sariñena, Huesca · 624 11 60 10<br>
+    www.mylanguagequest.com<br>
+    <span style="font-size:10.5px;">Propuesta de opciones para Alba · Curso 2027/28 · Precios orientativos, sujetos a la confirmación de tarifas oficiales, disponibilidad de plaza y aceptación por parte de cada colegio.</span>
+  </div>
+
+</main>
+
+<!-- MLQ tracking -->
+<script>
+(function () {
+  var URL_TRACKING = 'https://script.google.com/macros/s/AKfycbygwC8SbNtpdSo9sEEyAOYnZR-7ui1jgk-7wF9gOhM5kJs2qLgBxhQI7MJHutokDSFajA/exec';
+  if (URL_TRACKING.indexOf('http') !== 0) return;
+
+  var archivo    = (location.pathname.split('/').pop() || 'index.html');
+  var estudiante = archivo.replace(/\.html?$/i, '').replace(/-/g, ' ');
+  var programa   = (document.title.split('·')[0] || '').trim();
+  var sesion     = Math.random().toString(36).slice(2, 10);
+
+  function enviar(evento, valor) {
+    var qs = '?evento=' + encodeURIComponent(evento) +
+             '&valor=' + encodeURIComponent(valor || '') +
+             '&archivo=' + encodeURIComponent(archivo) +
+             '&estudiante=' + encodeURIComponent(estudiante) +
+             '&programa=' + encodeURIComponent(programa) +
+             '&sesion=' + sesion +
+             '&referrer=' + encodeURIComponent(document.referrer || '') +
+             '&ua=' + encodeURIComponent(navigator.userAgent) +
+             '&t=' + Date.now();
+    try {
+      if (window.fetch) {
+        fetch(URL_TRACKING + qs, { mode: 'no-cors', keepalive: true });
+      } else {
+        new Image().src = URL_TRACKING + qs;
+      }
+    } catch (e) {}
+  }
+
+  try {
+    if (!sessionStorage.getItem('mlq_open_' + archivo)) {
+      sessionStorage.setItem('mlq_open_' + archivo, '1');
+      enviar('apertura');
+    }
+  } catch (e) { enviar('apertura'); }
+
+  var activo = 0, marca = Date.now(), visible = !document.hidden, hito30 = false;
+  function acumular() {
+    if (visible) activo += Date.now() - marca;
+    marca = Date.now();
+  }
+  document.addEventListener('visibilitychange', function () {
+    acumular();
+    visible = !document.hidden;
+  });
+  setInterval(function () {
+    acumular();
+    if (!hito30 && activo >= 30000) {
+      hito30 = true;
+      enviar('lectura_30s');
+    }
+  }, 1000);
+
+  var hitos = [25, 50, 75, 100], enviados = {};
+  function revisarScroll() {
+    var alto = document.documentElement.scrollHeight - window.innerHeight;
+    var pct  = alto <= 0 ? 100 : Math.round((window.pageYOffset / alto) * 100);
+    for (var i = 0; i < hitos.length; i++) {
+      var h = hitos[i];
+      if (pct >= h && !enviados[h]) {
+        enviados[h] = true;
+        enviar('scroll_' + h);
+      }
+    }
+  }
+  window.addEventListener('scroll', revisarScroll, { passive: true });
+  window.addEventListener('resize', revisarScroll, { passive: true });
+  setTimeout(revisarScroll, 1500);
+
+  var cerrado = false;
+  function alSalir() {
+    if (cerrado) return;
+    cerrado = true;
+    acumular();
+    enviar('salida', Math.round(activo / 1000));
+  }
+  window.addEventListener('pagehide', alSalir);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { acumular(); }
+  });
+})();
+</script>
+</body></html>
