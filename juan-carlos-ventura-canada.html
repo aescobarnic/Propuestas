@@ -316,7 +316,7 @@ details[open] summary::before{transform:rotate(90deg);}
 .colegio-web{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.2px;text-decoration:none;color:var(--blue);background:var(--white);border:1.5px solid var(--blue);transition:background .2s,color .2s,transform .2s;}
 .colegio-web:hover{background:var(--blue);color:#fff;transform:translateY(-1px);}
 
-/* Cuatro opciones en rejilla 2x2 */
+/* Cinco opciones en rejilla de 2 columnas; la última, centrada */
 .opciones-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 @media(max-width:820px){.opciones-grid{grid-template-columns:1fr;}}
 
@@ -327,6 +327,10 @@ details[open] summary::before{transform:rotate(90deg);}
 .qs-chapters.cuatro{grid-template-columns:repeat(4,1fr);}
 @media(max-width:1060px){.qs-chapters.cuatro{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:900px){.qs-chapters.cuatro{grid-template-columns:1fr;}}
+@media(min-width:821px){.opciones-grid > .opcion-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 10px);}}
+.qs-chapters.cinco{grid-template-columns:repeat(5,1fr);}
+@media(max-width:1200px){.qs-chapters.cinco{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:900px){.qs-chapters.cinco{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -444,7 +448,7 @@ details[open] summary::before{transform:rotate(90deg);}
   <div class="section-title"><h2>Opciones recomendadas</h2></div>
   <div class="alert-box">
     <div class="alert-icon">✏️</div>
-    <div class="alert-text"><strong>Cómo hemos elegido:</strong> hemos buscado en Columbia Británica los colegios públicos donde Juan Carlos pueda seguir dibujando, ilustrar y animar a buen nivel dentro del horario escolar, y salir del año con piezas nuevas para el portafolio que pedirán las escuelas de arte. Las cuatro opciones cumplen; Langley es la que tiene un historial más claro hacia CalArts.</div>
+    <div class="alert-text"><strong>Cómo hemos elegido:</strong> hemos buscado en Columbia Británica los colegios públicos donde Juan Carlos pueda seguir dibujando, ilustrar y animar a buen nivel dentro del horario escolar, y salir del año con piezas nuevas para el portafolio que pedirán las escuelas de arte. Las cinco opciones cumplen; Langley es la que tiene un historial más claro hacia CalArts.</div>
   </div>
   <div class="opciones-grid">
     <div class="opcion-card recomendada">
@@ -472,9 +476,32 @@ details[open] summary::before{transform:rotate(90deg);}
       <div class="match-bar"><span class="match-tag">Historial hacia CalArts</span><span class="match-tag">Especialidad en artes visuales</span><span class="match-tag">Entrada con portafolio</span><span class="match-tag">Videojuegos 3D y medios digitales</span></div>
     </div>
     <div class="opcion-card">
-      <div class="opcion-foto"><img src="https://en.wikipedia.org/wiki/Special:FilePath/Kelowna_Skyline.jpg?width=1200" style="object-position:center 50%;" alt="El centro de Kelowna junto al lago Okanagan" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://en.wikipedia.org/wiki/Special:FilePath/Mission_Creek_near_pedestrian_overpass_at_Lions_Park_Kelowna_BC_Canada.jpg?width=1200';}else{this.parentNode.style.display='none';}"></div>
+      <div class="opcion-foto"><img src="https://en.wikipedia.org/wiki/Special:FilePath/Golden_ears_summit.jpg?width=1200" style="object-position:center 50%;" alt="Las montañas Golden Ears, sobre Maple Ridge" loading="lazy" onerror="this.parentNode.style.display='none';"></div>
       <div class="opcion-header">
         <div class="opcion-num">Opción 02</div>
+        <div class="opcion-distrito">Maple Ridge – Pitt Meadows School District</div>
+        <div class="opcion-loc">📍 Maple Ridge · Área de Vancouver · Columbia Británica</div>
+        <div class="precio-chip"><span class="val">25.200 €</span><span class="desc">/ año · vuelos no incl.</span></div>
+        <div class="precio-usd">≈ 28.200 USD</div>
+      </div>
+      <div class="opcion-body"><div class="colegios">
+        <div class="colegio">
+          <div class="colegio-top"><div class="colegio-nombre">Thomas Haney Secondary</div><div class="colegio-meta"><span class="tag pub">Público</span><span class="tag info">Aprendizaje autodirigido</span><span class="tag info">Maple Ridge</span></div></div>
+          <details open><summary>Por qué es ideal para Juan Carlos</summary><div class="colegio-razon">La opción para combinar dibujo, animación y 3D en el mismo año. En <strong>Media Design 11</strong> crea ilustraciones, carteles y <strong>animación 2D</strong> con Photoshop, Illustrator, Premiere y Animate, y en <strong>3D Modelling and Drafting 11</strong> aprende a modelar en 3D con <strong>Blender</strong>. El propio distrito nos ha confirmado que es uno de sus colegios más flexibles para elegir optativas, así que Juan Carlos tiene muy buenas posibilidades de entrar en las asignaturas que busca, y no necesita enviar portafolio para entrar. Si tiene el nivel, puede incluso cursar alguna optativa de Grade 12. Funciona con aprendizaje autodirigido: cada alumno avanza a su ritmo con guías de trabajo y el apoyo de sus profesores, ideal para un chico con iniciativa y un objetivo claro.</div></details>
+          <div class="colegio-web-wrap"><a class="colegio-web" href="https://secondary.sd42.ca/thss/" target="_blank" rel="noopener">🌐 Visitar la web del colegio</a></div>
+        </div>
+        <div class="colegio">
+          <div class="colegio-top"><div class="colegio-nombre">Garibaldi Secondary</div><div class="colegio-meta"><span class="tag pub">Público</span><span class="tag info">Grade 8 a 12</span><span class="tag info">~1.000 alumnos</span><span class="tag info">Bachillerato Internacional</span></div></div>
+          <details><summary>Por qué es ideal para Juan Carlos</summary><div class="colegio-razon">El colegio para reforzar el dibujo que pide CalArts. Su <strong>Art Studio 11</strong> es un curso avanzado de dibujo a lápiz, tinta, pastel y carboncillo, pintura, grabado y escultura, en el que cada alumno lleva un diario visual y construye un portafolio pensado para estudios superiores de arte. Es el único instituto público de Maple Ridge con el Bachillerato Internacional y tiene una vida artística muy activa: cada año organiza una Noche de las Artes con artes visuales, música, cine, danza y teatro, y alumnos suyos han llegado a la orquesta juvenil nacional de viento.</div></details>
+          <div class="colegio-web-wrap"><a class="colegio-web" href="https://secondary.sd42.ca/gss/" target="_blank" rel="noopener">🌐 Visitar la web del colegio</a></div>
+        </div>
+      </div></div>
+      <div class="match-bar"><span class="match-tag">Animación 2D y 3D con Blender</span><span class="match-tag">Más flexibilidad para elegir optativas</span><span class="match-tag">Sin portafolio previo</span><span class="match-tag">Familias anfitrionas del propio distrito</span></div>
+    </div>
+    <div class="opcion-card">
+      <div class="opcion-foto"><img src="https://en.wikipedia.org/wiki/Special:FilePath/Kelowna_Skyline.jpg?width=1200" style="object-position:center 50%;" alt="El centro de Kelowna junto al lago Okanagan" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://en.wikipedia.org/wiki/Special:FilePath/Mission_Creek_near_pedestrian_overpass_at_Lions_Park_Kelowna_BC_Canada.jpg?width=1200';}else{this.parentNode.style.display='none';}"></div>
+      <div class="opcion-header">
+        <div class="opcion-num">Opción 03</div>
         <div class="opcion-distrito">Central Okanagan Public Schools</div>
         <div class="opcion-loc">📍 Kelowna · Valle del Okanagan · Columbia Británica</div>
         <div class="precio-chip"><span class="val">24.100 €</span><span class="desc">/ año · vuelos no incl.</span></div>
@@ -497,7 +524,7 @@ details[open] summary::before{transform:rotate(90deg);}
     <div class="opcion-card">
       <div class="opcion-foto"><img src="https://en.wikipedia.org/wiki/Special:FilePath/British_Columbia_Parliament_Buildings_in_Victoria,_British_Columbia,_Canada_03.jpg?width=1200" style="object-position:center 50%;" alt="El Parlamento de Columbia Británica, en el centro de Victoria" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://en.wikipedia.org/wiki/Special:FilePath/Dusk_on_the_Inner_Harbour_(FP_explored).jpg?width=1200';}else{this.parentNode.style.display='none';}"></div>
       <div class="opcion-header">
-        <div class="opcion-num">Opción 03</div>
+        <div class="opcion-num">Opción 04</div>
         <div class="opcion-distrito">Greater Victoria School District</div>
         <div class="opcion-loc">📍 Victoria · Isla de Vancouver · Columbia Británica</div>
         <div class="precio-chip"><span class="val">26.750 €</span><span class="desc">/ año · vuelos no incl.</span></div>
@@ -520,7 +547,7 @@ details[open] summary::before{transform:rotate(90deg);}
     <div class="opcion-card">
       <div class="opcion-foto"><img src="https://en.wikipedia.org/wiki/Special:FilePath/Burnaby_highrises_across_Deer_Lake.JPG?width=1200" style="object-position:center 50%;" alt="Burnaby visto desde el lago Deer Lake" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://en.wikipedia.org/wiki/Special:FilePath/View_from_Burnaby_Mountain1.jpg?width=1200';}else{this.parentNode.style.display='none';}"></div>
       <div class="opcion-header">
-        <div class="opcion-num">Opción 04</div>
+        <div class="opcion-num">Opción 05</div>
         <div class="opcion-distrito">Burnaby School District</div>
         <div class="opcion-loc">📍 Burnaby · A 20 minutos de Vancouver · Columbia Británica</div>
         <div class="precio-chip"><span class="val">29.300 €</span><span class="desc">/ año · vuelos no incl.</span></div>
@@ -544,26 +571,26 @@ details[open] summary::before{transform:rotate(90deg);}
   <p class="opciones-nota">El colegio definitivo lo asigna cada distrito según las plazas disponibles y la zona de la familia anfitriona. Pediremos expresamente estos centros por el perfil artístico de Juan Carlos y te acompañaremos en la preparación del portafolio que haga falta. Precios en euros por año escolar completo, sin vuelos y sujetos a la confirmación de tarifas de cada distrito; la equivalencia en dólares es orientativa, al cambio de referencia de diciembre de 2026 (1 € ≈ 1,12 USD).</p>
 
   <div class="compare-wrap">
-    <div class="compare-title">Las cuatro opciones, cara a cara</div>
+    <div class="compare-title">Las cinco opciones, cara a cara</div>
     <div class="compare-scroll">
       <table class="compare">
-        <thead><tr><th></th><th>Langley ★</th><th>Central Okanagan</th><th>Greater Victoria</th><th>Burnaby</th></tr></thead>
+        <thead><tr><th></th><th>Langley ★</th><th>Maple Ridge</th><th>Central Okanagan</th><th>Greater Victoria</th><th>Burnaby</th></tr></thead>
         <tbody>
-          <tr><td>Entorno</td><td>Pueblo histórico a 45 km de Vancouver</td><td>Kelowna, ciudad junto al lago Okanagan</td><td>Victoria, capital de Columbia Británica, en la isla de Vancouver</td><td>Ciudad a 20 minutos del centro de Vancouver</td></tr>
-          <tr><td>Lo más fuerte</td><td>Colegio de bellas artes con graduados en CalArts</td><td>Comic Arts y novela gráfica</td><td>Dos institutos con animación y arte digital</td><td>Animación 11 y 12 con portafolio</td></tr>
-          <tr><td>Dibujo e ilustración</td><td>Especialidad de artes visuales con portafolio</td><td>Comic Arts, dibujo y pintura</td><td>Studio Arts y Art Studio de dibujo y pintura</td><td>Studio Arts 2D y AP Studio Art Drawing</td></tr>
-          <tr><td>Animación y digital</td><td>Videojuegos 3D y medios digitales</td><td>Animación 3D con Maya y media arts</td><td>Computer Graphics and Animation y Media Design</td><td>Photoshop, Animate, After Effects y Blender</td></tr>
-          <tr><td>Precio</td><td><strong>24.400 €</strong> · ≈ 27.300 USD</td><td><strong>24.100 €</strong> · ≈ 27.000 USD</td><td><strong>26.750 €</strong> · ≈ 29.900 USD</td><td><strong>29.300 €</strong> · ≈ 32.800 USD</td></tr>
+          <tr><td>Entorno</td><td>Pueblo histórico a 45 km de Vancouver</td><td>Ciudad entre el río Fraser y las montañas Golden Ears, a unos 40 km de Vancouver</td><td>Kelowna, ciudad junto al lago Okanagan</td><td>Victoria, capital de Columbia Británica, en la isla de Vancouver</td><td>Ciudad a 20 minutos del centro de Vancouver</td></tr>
+          <tr><td>Lo más fuerte</td><td>Colegio de bellas artes con graduados en CalArts</td><td>Animación 2D y 3D en un colegio flexible para elegir optativas</td><td>Comic Arts y novela gráfica</td><td>Dos institutos con animación y arte digital</td><td>Animación 11 y 12 con portafolio</td></tr>
+          <tr><td>Dibujo e ilustración</td><td>Especialidad de artes visuales con portafolio</td><td>Art Studio 11 avanzado, orientado al portafolio</td><td>Comic Arts, dibujo y pintura</td><td>Studio Arts y Art Studio de dibujo y pintura</td><td>Studio Arts 2D y AP Studio Art Drawing</td></tr>
+          <tr><td>Animación y digital</td><td>Videojuegos 3D y medios digitales</td><td>Media Design con Animate y modelado 3D con Blender</td><td>Animación 3D con Maya y media arts</td><td>Computer Graphics and Animation y Media Design</td><td>Photoshop, Animate, After Effects y Blender</td></tr>
+          <tr><td>Precio</td><td><strong>24.400 €</strong> · ≈ 27.300 USD</td><td><strong>25.200 €</strong> · ≈ 28.200 USD</td><td><strong>24.100 €</strong> · ≈ 27.000 USD</td><td><strong>26.750 €</strong> · ≈ 29.900 USD</td><td><strong>29.300 €</strong> · ≈ 32.800 USD</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
   <div class="qs-chapters-head">
-    <div class="qs-chapters-title">Cuatro destinos para crear</div>
+    <div class="qs-chapters-title">Cinco destinos para crear</div>
     <div class="qs-chapters-sub">Lo que Juan Carlos encontrará fuera del colegio, siempre en Columbia Británica, la provincia con el invierno más suave de Canadá</div>
   </div>
-  <div class="qs-chapters cuatro">
+  <div class="qs-chapters cinco">
     <div class="qs-chapter">
       <div class="qs-chapter-media">
         <img src="https://en.wikipedia.org/wiki/Special:FilePath/Fort_Langley_Storehouse.jpg?width=900" style="object-position:center 50%;" alt="El fuerte histórico que da nombre a Fort Langley" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://en.wikipedia.org/wiki/Special:FilePath/Fort_Langley_Community_Hall.jpg?width=900';}else{this.style.display='none';}">
@@ -572,6 +599,16 @@ details[open] summary::before{transform:rotate(90deg);}
       <div class="qs-chapter-body">
         <div class="qs-chapter-title">Un pueblo con historia junto a Vancouver</div>
         <div class="qs-chapter-text">Fort Langley, donde está el colegio de bellas artes, es un pueblo histórico a orillas del río Fraser. Vancouver, uno de los grandes centros de animación y videojuegos del mundo, queda a menos de una hora.</div>
+      </div>
+    </div>
+    <div class="qs-chapter">
+      <div class="qs-chapter-media">
+        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Golden_ears_summit.jpg?width=900" style="object-position:center 50%;" alt="Las montañas Golden Ears, sobre Maple Ridge" loading="lazy" onerror="this.style.display='none';">
+        <div class="qs-chapter-step">Maple Ridge</div>
+      </div>
+      <div class="qs-chapter-body">
+        <div class="qs-chapter-title">Montañas y río junto a Vancouver</div>
+        <div class="qs-chapter-text">Maple Ridge está entre el río Fraser y las montañas Golden Ears, con parques, lagos y senderos para salir a dibujar del natural. Un puente la une con Langley y el centro de Vancouver queda a menos de una hora.</div>
       </div>
     </div>
     <div class="qs-chapter">
@@ -729,6 +766,7 @@ details[open] summary::before{transform:rotate(90deg);}
           <div class="pay-col">
             <div class="pay-col-title">Paso 2 · Aceptación en el programa</div>
             <div class="pay-step"><div class="pay-step-num">Langley</div><div class="pay-step-title">9.760 €</div><div class="pay-step-desc">40 % del importe · ≈ 10.900 USD</div></div>
+            <div class="pay-step"><div class="pay-step-num">Maple Ridge</div><div class="pay-step-title">10.080 €</div><div class="pay-step-desc">40 % del importe · ≈ 11.260 USD</div></div>
             <div class="pay-step"><div class="pay-step-num">Central Okanagan</div><div class="pay-step-title">9.640 €</div><div class="pay-step-desc">40 % del importe · ≈ 10.770 USD</div></div>
             <div class="pay-step"><div class="pay-step-num">Greater Victoria</div><div class="pay-step-title">10.700 €</div><div class="pay-step-desc">40 % del importe · ≈ 11.950 USD</div></div>
             <div class="pay-step"><div class="pay-step-num">Burnaby</div><div class="pay-step-title">11.720 €</div><div class="pay-step-desc">40 % del importe · ≈ 13.090 USD</div></div>
@@ -736,6 +774,7 @@ details[open] summary::before{transform:rotate(90deg);}
           <div class="pay-col">
             <div class="pay-col-title">Paso 3 · Resto del importe</div>
             <div class="pay-step"><div class="pay-step-num">Langley</div><div class="pay-step-title">11.140 €</div><div class="pay-step-desc">Antes del 10 de abril de 2027 · ≈ 12.440 USD</div></div>
+            <div class="pay-step"><div class="pay-step-num">Maple Ridge</div><div class="pay-step-title">11.620 €</div><div class="pay-step-desc">Antes del 10 de abril de 2027 · ≈ 12.980 USD</div></div>
             <div class="pay-step"><div class="pay-step-num">Central Okanagan</div><div class="pay-step-title">10.960 €</div><div class="pay-step-desc">Antes del 10 de abril de 2027 · ≈ 12.240 USD</div></div>
             <div class="pay-step"><div class="pay-step-num">Greater Victoria</div><div class="pay-step-title">12.550 €</div><div class="pay-step-desc">Antes del 10 de abril de 2027 · ≈ 14.020 USD</div></div>
             <div class="pay-step"><div class="pay-step-num">Burnaby</div><div class="pay-step-title">14.080 €</div><div class="pay-step-desc">Antes del 10 de abril de 2027 · ≈ 15.730 USD</div></div>
@@ -749,11 +788,12 @@ details[open] summary::before{transform:rotate(90deg);}
         <div class="pay-cols">
           <div class="pay-col">
             <div class="pay-col-title">Paso 1 · Firma del contrato</div>
-            <div class="pay-step"><div class="pay-step-title">3.500 €</div><div class="pay-step-desc">≈ 3.910 USD, igual en las cuatro opciones</div></div>
+            <div class="pay-step"><div class="pay-step-title">3.500 €</div><div class="pay-step-desc">≈ 3.910 USD, igual en las cinco opciones</div></div>
           </div>
           <div class="pay-col">
             <div class="pay-col-title">Paso 2 · Aceptación</div>
             <div class="pay-step"><div class="pay-step-num">Langley</div><div class="pay-step-title">20.900 €</div><div class="pay-step-desc">≈ 23.350 USD</div></div>
+            <div class="pay-step"><div class="pay-step-num">Maple Ridge</div><div class="pay-step-title">21.700 €</div><div class="pay-step-desc">≈ 24.240 USD</div></div>
             <div class="pay-step"><div class="pay-step-num">Central Okanagan</div><div class="pay-step-title">20.600 €</div><div class="pay-step-desc">≈ 23.010 USD</div></div>
             <div class="pay-step"><div class="pay-step-num">Greater Victoria</div><div class="pay-step-title">23.250 €</div><div class="pay-step-desc">≈ 25.970 USD</div></div>
             <div class="pay-step"><div class="pay-step-num">Burnaby</div><div class="pay-step-title">25.800 €</div><div class="pay-step-desc">≈ 28.820 USD</div></div>
@@ -772,7 +812,7 @@ details[open] summary::before{transform:rotate(90deg);}
       <div class="steps-title">¿Cómo seguimos?</div>
       <div class="steps-sub">Del sí a la salida hacia Canadá, paso a paso</div>
       <div class="steps-list">
-        <div class="step-item"><div class="step-num">1</div><div class="step-title">Eligen su opción</div><div class="step-desc">Nos confirman el distrito que más les convence de los cuatro propuestos.</div></div>
+        <div class="step-item"><div class="step-num">1</div><div class="step-title">Eligen su opción</div><div class="step-desc">Nos confirman el distrito que más les convence de los cinco propuestos.</div></div>
         <div class="step-item"><div class="step-num">2</div><div class="step-title">Firma y reserva</div><div class="step-desc">Firma del contrato y primer pago. Solicitamos la plaza pidiendo los colegios con mejor arte.</div></div>
         <div class="step-item"><div class="step-num">3</div><div class="step-title">Portafolio y matrícula</div><div class="step-desc">Preparamos el portafolio que pida el colegio, la matrícula, las asignaturas de arte y la familia anfitriona.</div></div>
         <div class="step-item"><div class="step-num">4</div><div class="step-title">Visado y viaje</div><div class="step-desc">Tramitamos el permiso de estudios, te guiamos con el Formato SAM y buscamos contigo los vuelos.</div></div>
