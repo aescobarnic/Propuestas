@@ -331,6 +331,18 @@ details[open] summary::before{transform:rotate(90deg);}
 .qs-chapters.cinco{grid-template-columns:repeat(5,1fr);}
 @media(max-width:1200px){.qs-chapters.cinco{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:900px){.qs-chapters.cinco{grid-template-columns:1fr;}}
+/* Horario de ejemplo */
+.horario-wrap{background:var(--white);border:1.5px solid var(--gray-border);border-radius:16px;padding:22px 24px;margin-top:26px;box-shadow:0 2px 16px rgba(0,51,102,0.06);}
+.horario-intro{font-size:12.5px;color:var(--text-mid);line-height:1.65;margin-bottom:14px;max-width:860px;}
+.horario{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px;}
+.horario th{font-family:'Josefin Sans',sans-serif;text-align:left;color:var(--blue);font-size:12.5px;padding:10px 12px;border-bottom:2px solid var(--gray-border);}
+.horario td{padding:10px 12px;border-bottom:1px solid var(--gray-border);color:var(--text-mid);line-height:1.45;vertical-align:top;}
+.horario td:first-child{font-family:'Josefin Sans',sans-serif;font-weight:700;color:var(--text-light);width:70px;}
+.horario td.arte{background:var(--red-light);color:var(--red-deep);font-weight:600;}
+.horario td.arte small{display:block;font-weight:400;color:var(--text-mid);font-size:11px;margin-top:2px;}
+.horario tr:last-child td{border-bottom:none;}
+.horario-nota{font-size:12px;color:var(--text-mid);line-height:1.65;margin-top:14px;}
+.horario-nota strong{color:var(--red-deep);}
 </style>
 </head>
 <body>
@@ -538,6 +550,24 @@ details[open] summary::before{transform:rotate(90deg);}
         </tbody>
       </table>
     </div>
+  </div>
+
+  <div class="horario-wrap">
+    <div class="compare-title">Así podría ser su horario en Langley Fine Arts</div>
+    <p class="horario-intro">En Canadá el curso se organiza por semestres: en lugar de llevar todas las materias a la vez durante todo el año, Juan Carlos cursará unas cinco por semestre, con clases más largas, y en febrero cambiará a las del segundo semestre. Este es un ejemplo con la especialidad de artes visuales; el horario definitivo lo arma el colegio con él.</p>
+    <div class="compare-scroll">
+      <table class="horario">
+        <thead><tr><th>Bloque</th><th>Semestre 1 · septiembre a enero</th><th>Semestre 2 · febrero a junio</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>English 11</td><td>Social Studies 12</td></tr>
+          <tr><td>B</td><td class="arte">🎨 Visual Art 11A<small>Especialidad en artes visuales</small></td><td class="arte">🎨 Visual Art 11B<small>Especialidad en artes visuales</small></td></tr>
+          <tr><td>C</td><td>Matemáticas 11</td><td>Life Sciences 11</td></tr>
+          <tr><td>D</td><td class="arte">🎨 Fabric &amp; Fibre 11 o Ceramics &amp; Sculpture 11<small>Optativa de arte de la especialidad</small></td><td class="arte">🎨 AP Studio Art o Digital Design 11<small>Optativa de arte a elegir</small></td></tr>
+          <tr><td>E</td><td>Career-Life Connections / Educación física</td><td>Bloque de estudio</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="horario-nota"><strong>4 de cada 10 bloques son de arte.</strong> En la especialidad (Visual Art 11A y 11B) trabaja dibujo, distintas técnicas y procesos e historia del arte, y va construyendo su portafolio a lo largo del año, justo lo que necesitará para CalArts. Además, fuera del horario el colegio ofrece coros, banda de concierto y jazz band.</p>
   </div>
 
   <div class="qs-chapters-head">
